@@ -18,6 +18,9 @@ const dom = new JSDOM(`<!DOCTYPE html><html><body>
   <div class="loader hidden" id="loader"><p id="loadText"></p></div>
   <main id="results"></main>
   <span id="year"></span>
+  <div class="ticker-row" id="tickerRow"><button class="ticker-chip explore-chip" data-drug="aspirin">Aspirin</button><button class="ticker-chip explore-chip" data-drug="ibuprofen">Ibuprofen</button></div>
+  <div class="quiz-card" id="homeQuiz"><div class="quiz-body" id="quizBody"></div><div class="quiz-foot" id="quizFoot"></div></div>
+  <button class="to-top" id="toTop"><span id="toTopPct"></span></button>
 </body></html>`, { pretendToBeVisual: true, url: "http://localhost/" });
 
 const { window } = dom;
@@ -418,6 +421,31 @@ const assert = (cond, label) => {
   } else {
     assert(false, "compare tool present");
   }
+
+  // engagement: quiz + ticker must work and pull visitors deeper
+  const quiz = window.document.getElementById("homeQuiz");
+  if (quiz) {
+    const opts = quiz.querySelectorAll(".quiz-opt");
+    assert(opts.length === 4, "quiz presents 4 real-answer options");
+    if (opts.length === 4) {
+      opts[0].click();
+      assert(quiz.querySelector(".quiz-right") && /✅/.test(quiz.querySelector(".quiz-why").innerHTML),
+        "quiz answers get instant feedback");
+      const next = quiz.querySelector(".quiz-next");
+      if (next) next.click();
+      assert(/2\./.test((quiz.querySelector(".quiz-q") || {}).textContent || ""),
+        "quiz advances only on user click");
+    }
+  } else {
+    assert(false, "hero quiz present");
+  }
+  assert(window.document.querySelectorAll("#tickerRow .ticker-chip").length >= 4,
+    "discovery ticker loops its medicines for a seamless marquee");
+  assert((require("fs").readFileSync(require("path").join(__dirname, "..", "index.html"), "utf8")
+      .match(/ticker-chip/g) || []).length >= 12,
+    "real homepage ships 12+ tappable ticker medicines");
+  assert(window.document.getElementById("toTop") !== null,
+    "back-to-top pill with reading percentage present");
   // undici (Node's fetch) throws internal assert(!this.paused) noise when a live-API
   // request is aborted by our latency timeout — environment noise, not an app error.
   const realErrors = errors.filter(e => !/assert\(!this\.paused\)/.test(e));

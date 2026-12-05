@@ -2185,6 +2185,120 @@ body::before {
    artwork carries the whole site now (no ghosting, no double capsules) */
 body::after { opacity: 0; }
 .hero::before { opacity: 0; }
+
+/* ===== v34. ATTRACTION + ENGAGEMENT LAYER (user brief: attractive, visitors
+   stay longer). Zero data changes — pure presentation & interactivity. ===== */
+
+/* hero aurora — living glow that breathes behind the banner */
+.hero {
+  background:
+    radial-gradient(56% 68% at 82% 30%, rgba(45, 212, 191, .16), transparent 62%),
+    radial-gradient(48% 60% at 12% 78%, rgba(139, 92, 246, .15), transparent 64%),
+    radial-gradient(128% 138% at 50% 26%, rgba(11, 17, 32, .88) 28%, rgba(11, 17, 32, .58) 62%, rgba(11, 17, 32, .22) 100%);
+  background-size: 165% 165%, 165% 165%, 100% 100%;
+  animation: heroAurora 18s ease-in-out infinite alternate;
+}
+@keyframes heroAurora {
+  0%   { background-position: 0% 20%, 100% 80%, 0 0; }
+  100% { background-position: 30% 46%, 68% 54%, 0 0; }
+}
+
+/* CTA light sweep — the button glows like it wants to be clicked */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .38) 48%, transparent 62%);
+  transform: translateX(-120%); animation: btnSweep 3.6s ease-in-out infinite;
+}
+@keyframes btnSweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* search card invites touch */
+.search-card { transition: box-shadow .3s ease, transform .3s ease; }
+.search-card:hover { transform: translateY(-2px);
+  box-shadow: 0 26px 64px rgba(2, 8, 23, .55), 0 0 0 1px rgba(45, 212, 191, .18); }
+.search-field:focus-within {
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, .35), 0 12px 30px rgba(45, 212, 191, .12);
+  border-color: rgba(45, 212, 191, .5);
+}
+
+/* popular-medicine ticker — discovery loop (pauses on hover, taps search) */
+.ticker-wrap { display: flex; align-items: center; gap: 12px; max-width: 860px; margin: 16px auto 0; }
+.ticker-label { flex: 0 0 auto; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--teal); font-weight: 800; }
+.ticker { overflow: hidden; flex: 1 1 auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.ticker-row { display: inline-flex; gap: 10px; padding: 5px 0; white-space: nowrap;
+  animation: tickerMove 42s linear infinite; }
+.ticker:hover .ticker-row { animation-play-state: paused; }
+@keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-chip {
+  flex: 0 0 auto; cursor: pointer; font-size: .86rem; font-weight: 600;
+  padding: 7px 15px; border-radius: 999px; color: var(--text);
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--line);
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.ticker-chip:hover { transform: translateY(-2px); border-color: var(--teal); background: rgba(45, 212, 191, .12); }
+
+/* 60-second pharmacology quiz */
+.quiz-card {
+  max-width: 860px; margin: 18px auto 0; padding: 22px 24px 18px; text-align: left;
+  background: linear-gradient(160deg, rgba(139, 92, 246, .12), rgba(45, 212, 191, .08)), rgba(15, 23, 42, .38);
+  -webkit-backdrop-filter: blur(14px) saturate(1.14); backdrop-filter: blur(14px) saturate(1.14);
+  border: 1px solid rgba(148, 163, 184, .16); border-radius: 18px;
+}
+.quiz-kicker { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); font-weight: 800; }
+.quiz-title { margin: 7px 0 3px; font-size: 1.18rem; }
+.quiz-sub { color: var(--muted); font-size: .88rem; margin: 0 0 13px; }
+.quiz-q { font-weight: 700; font-size: 1.02rem; margin: 10px 0 11px; }
+.quiz-opts { display: grid; gap: 9px; }
+.quiz-opt {
+  text-align: left; cursor: pointer; padding: 11px 15px; border-radius: 12px;
+  background: rgba(255, 255, 255, .045); border: 1px solid var(--line);
+  color: var(--text); font-size: .93rem; font-weight: 600;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+.quiz-opt:hover { transform: translateX(4px); border-color: rgba(45, 212, 191, .45); }
+.quiz-right { background: rgba(45, 212, 191, .22); border-color: var(--teal); }
+.quiz-wrong { background: rgba(244, 63, 94, .18); border-color: rgba(244, 63, 94, .5); }
+.quiz-why { min-height: 1.2em; margin: 11px 2px 3px; color: var(--muted); font-size: .89rem; line-height: 1.55; }
+.quiz-foot { display: flex; align-items: center; gap: 13px; margin-top: 11px; flex-wrap: wrap; }
+.quiz-progress { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .04em; }
+.quiz-done { font-size: 1.02rem; line-height: 1.7; margin: 8px 2px; }
+
+/* reading-time chip inside reports */
+.read-chip {
+  display: inline-flex; align-items: center; margin-right: auto;
+  padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 700;
+  color: var(--teal); background: rgba(45, 212, 191, .1); border: 1px solid rgba(45, 212, 191, .3);
+}
+
+/* back-to-top pill with live reading percentage */
+.to-top {
+  position: fixed; right: 22px; bottom: 24px; z-index: 900;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 11px 17px; border-radius: 999px; cursor: pointer;
+  font-size: .88rem; font-weight: 800; color: var(--teal);
+  background: rgba(13, 22, 40, .82); border: 1px solid rgba(45, 212, 191, .4);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; transform: translateY(14px); pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { box-shadow: 0 12px 30px rgba(45, 212, 191, .25); }
+
+/* section hover polish */
+#results .report-section { transition: border-color .35s ease, box-shadow .35s ease; }
+#results .report-section:hover {
+  border-color: rgba(45, 212, 191, .22);
+  box-shadow: 0 20px 56px rgba(2, 8, 23, .28), 0 0 0 1px rgba(45, 212, 191, .08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
+  .btn-primary::after { display: none; }
+  .ticker-row { animation: none; }
+}
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -2518,6 +2632,49 @@ the ADME movie run in the <b>live preview panel</b>.</div>
       </div>
     </div>
 
+    <div class="ticker-wrap" aria-label="Popular medicines — tap to explore">
+      <span class="ticker-label">Popular →</span>
+      <div class="ticker"><div class="ticker-row" id="tickerRow">
+        <button type="button" class="ticker-chip explore-chip" data-drug="aspirin">Aspirin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="paracetamol">Paracetamol</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="ibuprofen">Ibuprofen</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="metformin">Metformin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="atorvastatin">Atorvastatin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="omeprazole">Omeprazole</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="warfarin">Warfarin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="amlodipine">Amlodipine</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="clopidogrel">Clopidogrel</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="cetirizine">Cetirizine</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="azithromycin">Azithromycin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="simvastatin">Simvastatin</button>
+      
+        <button type="button" class="ticker-chip explore-chip" data-drug="aspirin">Aspirin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="paracetamol">Paracetamol</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="ibuprofen">Ibuprofen</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="metformin">Metformin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="atorvastatin">Atorvastatin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="omeprazole">Omeprazole</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="warfarin">Warfarin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="amlodipine">Amlodipine</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="clopidogrel">Clopidogrel</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="cetirizine">Cetirizine</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="azithromycin">Azithromycin</button>
+        <button type="button" class="ticker-chip explore-chip" data-drug="simvastatin">Simvastatin</button>
+      </div></div>
+    </div>
+
+    <div class="quiz-card" id="homeQuiz">
+      <div class="quiz-head">
+        <span class="quiz-kicker">🧠 60-second pharmacology</span>
+        <h3 class="quiz-title">Warm up before you explore</h3>
+        <p class="quiz-sub">Real questions from the same verified science behind every report.</p>
+      </div>
+      <div class="quiz-body" id="quizBody"><div class="quiz-q">1. Which enzymes does aspirin irreversibly block?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="0">Cyclooxygenase (COX-1 &amp; COX-2)</button><button type="button" class="quiz-opt" data-k="1">ACE kinase</button><button type="button" class="quiz-opt" data-k="2">The proton pump</button><button type="button" class="quiz-opt" data-k="3">HMG-CoA reductase</button></div>
+          <p class="quiz-why"></p></div>
+      <div class="quiz-foot" id="quizFoot"><span class="quiz-progress">Question 1 / 6 · score 0</span></div>
+    </div>
+
   </section>
 
   <!-- ================= LOADER ================= -->
@@ -2533,7 +2690,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
       <nav class="sec-nav" aria-label="Report sections">
         <a class="sec-nav-link active" href="#sec-identity" data-sec="sec-identity"><b>1</b>Identity</a><a class="sec-nav-link" href="#sec-chem" data-sec="sec-chem"><b>2</b>Structure</a><a class="sec-nav-link" href="#sec-adme" data-sec="sec-adme"><b>3</b>PK Journey</a><a class="sec-nav-link" href="#sec-pd" data-sec="sec-pd"><b>4</b>PD</a><a class="sec-nav-link" href="#sec-uses" data-sec="sec-uses"><b>5</b>Uses</a><a class="sec-nav-link" href="#sec-dose" data-sec="sec-dose"><b>6</b>Dosage</a><a class="sec-nav-link" href="#sec-safety" data-sec="sec-safety"><b>7</b>Safety</a><a class="sec-nav-link" href="#sec-inter" data-sec="sec-inter"><b>8</b>Interactions</a><a class="sec-nav-link" href="#sec-pop" data-sec="sec-pop"><b>9</b>Special</a><a class="sec-nav-link" href="#sec-pgx" data-sec="sec-pgx"><b>10</b>Genes</a><a class="sec-nav-link" href="#sec-targets" data-sec="sec-targets"><b>11</b>Targets</a><a class="sec-nav-link" href="#sec-docking" data-sec="sec-docking"><b>12</b>Binding</a><a class="sec-nav-link" href="#sec-network" data-sec="sec-network"><b>13</b>Network</a><a class="sec-nav-link" href="#sec-sources" data-sec="sec-sources"><b>14</b>Sources</a>
       </nav>
-      <div class="report-tools"><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
+      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 19 min read · 16 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
       <section class="card report-section" id="sec-identity">
@@ -2832,7 +2989,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 215.10213801199984)">
+    <g id="admeParticle" opacity="1" transform="translate(170 220.25477860400008)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3490,6 +3647,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         Data is aggregated live from public sources (PubChem, OpenFDA, ChEMBL). Always verify against
         official prescribing information before clinical use.
       </p></main>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑ <span id="toTopPct">0%</span></button>
 
   <!-- ================= FOOTER ================= -->
   <footer class="site-foot">
@@ -8511,15 +8670,90 @@ window.MOLECULAR = (function () {
 
     /* engagement: reading progress bar (quiet invitation to read to the end) */
     const bar = document.getElementById("readProgress");
+    const toTop = document.getElementById("toTop");
+    const toTopPct = document.getElementById("toTopPct");
     if (bar) {
       const upd = () => {
         const h = document.documentElement;
         const max = h.scrollHeight - h.clientHeight;
-        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, (h.scrollTop || 0) / max) : 0) + ")";
+        const p = max > 0 ? Math.min(1, (h.scrollTop || 0) / max) : 0;
+        bar.style.transform = "scaleX(" + p + ")";
+        if (toTop) toTop.classList.toggle("show", (h.scrollTop || 0) > 620);
+        if (toTopPct) toTopPct.textContent = Math.round(p * 100) + "%";
       };
       window.addEventListener("scroll", upd, { passive: true });
       upd();
     }
+    if (toTop) toTop.addEventListener("click", () => {
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+    });
+
+    /* engagement: 60-second pharmacology quiz — real questions, real answers */
+    const QUIZ = [
+      { q: "Which enzymes does aspirin irreversibly block?",
+        a: ["Cyclooxygenase (COX-1 & COX-2)", "ACE kinase", "The proton pump", "HMG-CoA reductase"], c: 0,
+        why: "Aspirin acetylates COX-1 & COX-2 (PTGS1/PTGS2) — that's how it stops clots and inflammation. The Aspirin report shows the exact binding-site residues." },
+      { q: "“Bioavailability” measures what?",
+        a: ["How fast a drug dissolves", "The fraction of a dose reaching systemic circulation", "How tightly it binds protein", "How long it acts"], c: 1,
+        why: "F = the fraction of the administered dose that reaches systemic circulation — shown with real values in every compare table." },
+      { q: "Which enzyme activates the prodrug clopidogrel?",
+        a: ["CYP2D6", "CYP1A2", "CYP2C19", "CYP3A4"], c: 2,
+        why: "CYP2C19 generates the active metabolite — the key pharmacogene flagged in its pharmacogenomics panel." },
+      { q: "Warfarin blocks vitamin K recycling by inhibiting:",
+        a: ["VKORC1 (vitamin K epoxide reductase)", "COX-1", "The P2Y₁₂ receptor", "HMG-CoA reductase"], c: 0,
+        why: "VKORC1 — which is why vitamin K intake (green leafy vegetables) must stay steady. See Warfarin's target card." },
+      { q: "A pChEMBL value of 7 means the drug acts in the…",
+        a: ["Millimolar range", "Nanomolar range (10⁻⁷ M)", "Picomolar range", "Microgram range"], c: 1,
+        why: "pChEMBL = −log₁₀(molar potency) → 7 = 100 nM. Every affinity chip in our reports shows this with IC50/Ki/Kd breakdowns." },
+      { q: "Metformin's main therapeutic action is on…",
+        a: ["Hepatic glucose production (AMPK pathway)", "Kidney tubules", "Lung β₂ receptors", "Stomach acid secretion"], c: 0,
+        why: "It quiets the liver's glucose output via the AMPK / complex-I pathway — the flowchart in its report animates this." },
+    ];
+    (function wireQuiz() {
+      const quizEl = document.getElementById("homeQuiz");
+      const body = document.getElementById("quizBody");
+      const foot = document.getElementById("quizFoot");
+      if (!quizEl || !body || !foot) return;
+      let i = 0, score = 0, answered = false;
+      const paint = () => {
+        answered = false;
+        if (i >= QUIZ.length) {
+          body.innerHTML = `<p class="quiz-done">🏆 Score: <b>${score} / ${QUIZ.length}</b> — ` +
+            (score >= 5 ? "professor material!" : score >= 3 ? "solid pharmacology!" : "the reports will make you a pro!") +
+            ` Now search any drug above and see the real science behind it.</p>`;
+          foot.innerHTML = `<button type="button" class="btn btn-ghost quiz-restart">Play again ↻</button>`;
+          return;
+        }
+        const q = QUIZ[i];
+        body.innerHTML = `<div class="quiz-q">${i + 1}. ${q.q}</div>
+          <div class="quiz-opts">${q.a.map((t, k) => `<button type="button" class="quiz-opt" data-k="${k}">${t}</button>`).join("")}</div>
+          <p class="quiz-why"></p>`;
+        foot.innerHTML = `<span class="quiz-progress">Question ${i + 1} / ${QUIZ.length} · score ${score}</span>`;
+      };
+      quizEl.addEventListener("click", (e) => {
+        const t = e.target;
+        if (t.closest && t.closest(".quiz-restart")) { i = 0; score = 0; paint(); return; }
+        if (t.closest && t.closest(".quiz-next")) { i++; paint(); return; }
+        const opt = t.closest && t.closest(".quiz-opt");
+        if (!opt || answered) return;
+        answered = true;
+        const k = Number(opt.dataset.k), q = QUIZ[i];
+        quizEl.querySelectorAll(".quiz-opt").forEach((b, idx) => {
+          b.classList.toggle("quiz-right", idx === q.c);
+          b.classList.toggle("quiz-wrong", idx === k && k !== q.c);
+        });
+        if (k === q.c) score++;
+        quizEl.querySelector(".quiz-why").innerHTML = (k === q.c ? "✅ " : "💡 ") + q.why;
+        foot.innerHTML = `<button type="button" class="btn btn-primary quiz-next">` +
+          (i + 1 >= QUIZ.length ? "See score →" : "Next question →") + `</button>
+          <span class="quiz-progress">score ${score}</span>`;
+      });
+      paint();
+    })();
+
+    /* engagement: duplicate ticker chips for a seamless discovery loop */
+    const tRow = document.getElementById("tickerRow");
+    if (tRow) tRow.innerHTML += tRow.innerHTML;
     /* engagement: gentle section reveals (user-driven only — content never
        moves on its own; skipped for reduced-motion) */
     if ("IntersectionObserver" in window &&
@@ -8714,7 +8948,7 @@ window.MOLECULAR = (function () {
            ["sec-sources", "14", "Sources"]].map(([id, n, label], i) =>
           `<a class="sec-nav-link${i === 0 ? " active" : ""}" href="#${id}" data-sec="${id}"><b>${n}</b>${label}</a>`).join("")}
       </nav>
-      <div class="report-tools"><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
+      <div class="report-tools"><span class="read-chip" id="readChip"></span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
       <section class="card report-section" id="sec-identity">
@@ -8962,6 +9196,11 @@ window.MOLECULAR = (function () {
     results.querySelector(".print-btn")?.addEventListener("click", () => {
       try { window.print(); } catch (e) { /* headless */ }
     });
+    const readChip = results.querySelector("#readChip");
+    if (readChip) {
+      const words = (results.textContent || "").split(/\s+/).length;
+      readChip.textContent = "📖 ≈ " + Math.max(3, Math.round(words / 190)) + " min read · 16 sections";
+    }
     if (window._dhReveal) {
       results.querySelectorAll(".report-section").forEach(s => {
         s.classList.add("reveal"); window._dhReveal.observe(s);
