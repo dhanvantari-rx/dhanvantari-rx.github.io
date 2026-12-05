@@ -51,15 +51,90 @@
 
     /* engagement: reading progress bar (quiet invitation to read to the end) */
     const bar = document.getElementById("readProgress");
+    const toTop = document.getElementById("toTop");
+    const toTopPct = document.getElementById("toTopPct");
     if (bar) {
       const upd = () => {
         const h = document.documentElement;
         const max = h.scrollHeight - h.clientHeight;
-        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, (h.scrollTop || 0) / max) : 0) + ")";
+        const p = max > 0 ? Math.min(1, (h.scrollTop || 0) / max) : 0;
+        bar.style.transform = "scaleX(" + p + ")";
+        if (toTop) toTop.classList.toggle("show", (h.scrollTop || 0) > 620);
+        if (toTopPct) toTopPct.textContent = Math.round(p * 100) + "%";
       };
       window.addEventListener("scroll", upd, { passive: true });
       upd();
     }
+    if (toTop) toTop.addEventListener("click", () => {
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+    });
+
+    /* engagement: 60-second pharmacology quiz — real questions, real answers */
+    const QUIZ = [
+      { q: "Which enzymes does aspirin irreversibly block?",
+        a: ["Cyclooxygenase (COX-1 & COX-2)", "ACE kinase", "The proton pump", "HMG-CoA reductase"], c: 0,
+        why: "Aspirin acetylates COX-1 & COX-2 (PTGS1/PTGS2) — that's how it stops clots and inflammation. The Aspirin report shows the exact binding-site residues." },
+      { q: "“Bioavailability” measures what?",
+        a: ["How fast a drug dissolves", "The fraction of a dose reaching systemic circulation", "How tightly it binds protein", "How long it acts"], c: 1,
+        why: "F = the fraction of the administered dose that reaches systemic circulation — shown with real values in every compare table." },
+      { q: "Which enzyme activates the prodrug clopidogrel?",
+        a: ["CYP2D6", "CYP1A2", "CYP2C19", "CYP3A4"], c: 2,
+        why: "CYP2C19 generates the active metabolite — the key pharmacogene flagged in its pharmacogenomics panel." },
+      { q: "Warfarin blocks vitamin K recycling by inhibiting:",
+        a: ["VKORC1 (vitamin K epoxide reductase)", "COX-1", "The P2Y₁₂ receptor", "HMG-CoA reductase"], c: 0,
+        why: "VKORC1 — which is why vitamin K intake (green leafy vegetables) must stay steady. See Warfarin's target card." },
+      { q: "A pChEMBL value of 7 means the drug acts in the…",
+        a: ["Millimolar range", "Nanomolar range (10⁻⁷ M)", "Picomolar range", "Microgram range"], c: 1,
+        why: "pChEMBL = −log₁₀(molar potency) → 7 = 100 nM. Every affinity chip in our reports shows this with IC50/Ki/Kd breakdowns." },
+      { q: "Metformin's main therapeutic action is on…",
+        a: ["Hepatic glucose production (AMPK pathway)", "Kidney tubules", "Lung β₂ receptors", "Stomach acid secretion"], c: 0,
+        why: "It quiets the liver's glucose output via the AMPK / complex-I pathway — the flowchart in its report animates this." },
+    ];
+    (function wireQuiz() {
+      const quizEl = document.getElementById("homeQuiz");
+      const body = document.getElementById("quizBody");
+      const foot = document.getElementById("quizFoot");
+      if (!quizEl || !body || !foot) return;
+      let i = 0, score = 0, answered = false;
+      const paint = () => {
+        answered = false;
+        if (i >= QUIZ.length) {
+          body.innerHTML = `<p class="quiz-done">🏆 Score: <b>${score} / ${QUIZ.length}</b> — ` +
+            (score >= 5 ? "professor material!" : score >= 3 ? "solid pharmacology!" : "the reports will make you a pro!") +
+            ` Now search any drug above and see the real science behind it.</p>`;
+          foot.innerHTML = `<button type="button" class="btn btn-ghost quiz-restart">Play again ↻</button>`;
+          return;
+        }
+        const q = QUIZ[i];
+        body.innerHTML = `<div class="quiz-q">${i + 1}. ${q.q}</div>
+          <div class="quiz-opts">${q.a.map((t, k) => `<button type="button" class="quiz-opt" data-k="${k}">${t}</button>`).join("")}</div>
+          <p class="quiz-why"></p>`;
+        foot.innerHTML = `<span class="quiz-progress">Question ${i + 1} / ${QUIZ.length} · score ${score}</span>`;
+      };
+      quizEl.addEventListener("click", (e) => {
+        const t = e.target;
+        if (t.closest && t.closest(".quiz-restart")) { i = 0; score = 0; paint(); return; }
+        if (t.closest && t.closest(".quiz-next")) { i++; paint(); return; }
+        const opt = t.closest && t.closest(".quiz-opt");
+        if (!opt || answered) return;
+        answered = true;
+        const k = Number(opt.dataset.k), q = QUIZ[i];
+        quizEl.querySelectorAll(".quiz-opt").forEach((b, idx) => {
+          b.classList.toggle("quiz-right", idx === q.c);
+          b.classList.toggle("quiz-wrong", idx === k && k !== q.c);
+        });
+        if (k === q.c) score++;
+        quizEl.querySelector(".quiz-why").innerHTML = (k === q.c ? "✅ " : "💡 ") + q.why;
+        foot.innerHTML = `<button type="button" class="btn btn-primary quiz-next">` +
+          (i + 1 >= QUIZ.length ? "See score →" : "Next question →") + `</button>
+          <span class="quiz-progress">score ${score}</span>`;
+      });
+      paint();
+    })();
+
+    /* engagement: duplicate ticker chips for a seamless discovery loop */
+    const tRow = document.getElementById("tickerRow");
+    if (tRow) tRow.innerHTML += tRow.innerHTML;
     /* engagement: gentle section reveals (user-driven only — content never
        moves on its own; skipped for reduced-motion) */
     if ("IntersectionObserver" in window &&
@@ -254,7 +329,7 @@
            ["sec-sources", "14", "Sources"]].map(([id, n, label], i) =>
           `<a class="sec-nav-link${i === 0 ? " active" : ""}" href="#${id}" data-sec="${id}"><b>${n}</b>${label}</a>`).join("")}
       </nav>
-      <div class="report-tools"><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
+      <div class="report-tools"><span class="read-chip" id="readChip"></span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
       <section class="card report-section" id="sec-identity">
@@ -502,6 +577,11 @@
     results.querySelector(".print-btn")?.addEventListener("click", () => {
       try { window.print(); } catch (e) { /* headless */ }
     });
+    const readChip = results.querySelector("#readChip");
+    if (readChip) {
+      const words = (results.textContent || "").split(/\s+/).length;
+      readChip.textContent = "📖 ≈ " + Math.max(3, Math.round(words / 190)) + " min read · 16 sections";
+    }
     if (window._dhReveal) {
       results.querySelectorAll(".report-section").forEach(s => {
         s.classList.add("reveal"); window._dhReveal.observe(s);
