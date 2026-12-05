@@ -137,14 +137,32 @@
       const draw = QUIZ.map(q => ({ q, r: Math.random() })).sort((a, b) => a.r - b.r)
         .slice(0, 6).map(x => x.q);
       window._quizDraw = draw;
-      let i = 0, score = 0, answered = false;
+      let i = 0, score = 0, answered = false, streak = 0, best = 0;
+      const pips = () => `<div class="quiz-pips" aria-hidden="true">${draw.map((_, k) =>
+        `<span class="quiz-pip${k < i ? " on" : k === i ? " now" : ""}"></span>`).join("")}</div>`;
+      const confetti = (anchor, n) => {
+        const host = anchor || body;
+        for (let c = 0; c < (n || 14); c++) {
+          const p = document.createElement("span");
+          p.className = "confetti";
+          p.style.setProperty("--x", (Math.random() * 240 - 120) + "px");
+          p.style.setProperty("--y", (-Math.random() * 130 - 30) + "px");
+          p.style.setProperty("--r", (Math.random() * 540 - 270) + "deg");
+          p.style.background = ["#2dd4bf", "#8b5cf6", "#f472b6", "#fbbf24"][c % 4];
+          host.appendChild(p);
+          setTimeout(() => { try { p.remove(); } catch (e) {} }, 950);
+        }
+      };
       const paint = () => {
         answered = false;
         if (i >= draw.length) {
-          body.innerHTML = `<p class="quiz-done">🏆 Score: <b>${score} / ${draw.length}</b> — ` +
-            (score >= 5 ? "professor material!" : score >= 3 ? "solid pharmacology!" : "the reports will make you a pro!") +
-            ` Now search any drug above and see the real science behind it.</p>`;
-          foot.innerHTML = `<button type="button" class="btn btn-ghost quiz-restart">Play again ↻</button>`;
+          const medal = score >= draw.length ? "🏆 FLAWLESS" : score >= 5 ? "🥇 Excellent" :
+            score >= 3 ? "🥈 Solid pharmacology" : "🥉 Great start";
+          body.innerHTML = `<p class="quiz-done">${medal} — score <b>${score} / ${draw.length}</b>` +
+            (best >= 2 ? ` · best streak 🔥 ${best}` : "") +
+            `! Now search any drug below and see the real science behind it.</p>`;
+          foot.innerHTML = pips() + `<button type="button" class="btn btn-primary quiz-restart">Play again ↻</button>`;
+          confetti(body, 22);
           return;
         }
         const q = draw[i];
@@ -156,7 +174,9 @@
         body.innerHTML = `<div class="quiz-q">${i + 1}. ${q.q}</div>
           <div class="quiz-opts">${shuffled.map(o => `<button type="button" class="quiz-opt" data-k="${o.k}">${o.t}</button>`).join("")}</div>
           <p class="quiz-why"></p>`;
-        foot.innerHTML = `<span class="quiz-progress">Question ${i + 1} / ${draw.length} · score ${score}</span>`;
+        foot.innerHTML = pips() +
+          `<span class="quiz-progress">score ${score}` +
+          (streak >= 2 ? ` · 🔥 ${streak} in a row` : "") + `</span>`;
       };
       quizEl.addEventListener("click", (e) => {
         const t = e.target;
@@ -170,9 +190,16 @@
           b.classList.toggle("quiz-right", Number(b.dataset.k) === q.c);
           b.classList.toggle("quiz-wrong", Number(b.dataset.k) === k && k !== q.c);
         });
-        if (k === q.c) score++;
-        quizEl.querySelector(".quiz-why").innerHTML = (k === q.c ? "✅ " : "💡 ") + q.why;
-        foot.innerHTML = `<button type="button" class="btn btn-primary quiz-next">` +
+        if (k === q.c) {
+          score++; streak++;
+          if (streak > best) best = streak;
+          confetti(quizEl.querySelector(".quiz-opts"), 14);
+        } else {
+          streak = 0;
+        }
+        quizEl.querySelector(".quiz-why").innerHTML = (k === q.c ? "✅ " : "💡 ") + q.why +
+          (k === q.c && streak >= 2 ? ` <b class="quiz-streak">🔥 ${streak} in a row!</b>` : "");
+        foot.innerHTML = pips() + `<button type="button" class="btn btn-primary quiz-next">` +
           (i + 1 >= draw.length ? "See score →" : "Next question →") + `</button>
           <span class="quiz-progress">score ${score}</span>`;
       });
