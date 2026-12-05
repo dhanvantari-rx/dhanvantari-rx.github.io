@@ -2343,3 +2343,33 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::after { animation: none; }
 }
+
+/* ===== v36. QUIZ ENJOYMENT LAYER: progress pips, streaks, confetti —
+   the game feels alive (user brief: make the quiz enjoyable). ===== */
+.quiz-pips { display: inline-flex; gap: 6px; align-items: center; }
+.quiz-pip {
+  width: 9px; height: 9px; border-radius: 999px;
+  background: rgba(148, 163, 184, .28); transition: background .3s ease, transform .3s ease;
+}
+.quiz-pip.on { background: var(--teal); box-shadow: 0 0 8px rgba(45, 212, 191, .55); }
+.quiz-pip.now { background: transparent; border: 1.5px solid var(--teal); transform: scale(1.25); }
+.quiz-opts { position: relative; }
+.confetti {
+  position: absolute; left: 50%; top: 28%; width: 8px; height: 8px;
+  border-radius: 2.5px; pointer-events: none;
+  animation: confettiPop .9s ease-out forwards;
+}
+@keyframes confettiPop {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+.quiz-streak { color: var(--teal); }
+.quiz-done {
+  font-size: 1.14rem; line-height: 1.75; margin: 10px 2px;
+  background: linear-gradient(92deg, var(--teal), var(--violet));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent; font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}
