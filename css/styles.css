@@ -2296,3 +2296,50 @@ body::after { opacity: 0; }
   .btn-primary::after { display: none; }
   .ticker-row { animation: none; }
 }
+
+/* ===== v35. BACKGROUND, MORE EFFECTIVE (user brief): cinematic depth —
+   brighter banner art, a glowing capsule halo, violet depth bloom and soft
+   god-ray beams from above. Visual-only; content untouched. ===== */
+
+/* brighter artwork + capsule halo + violet depth, still readable */
+body::before {
+  background:
+    radial-gradient(85% 58% at 72% 42%, rgba(45, 212, 191, .13), transparent 62%),
+    radial-gradient(72% 56% at 16% 86%, rgba(139, 92, 246, .14), transparent 66%),
+    radial-gradient(120% 80% at 50% -8%, rgba(120, 170, 255, .10), transparent 58%),
+    linear-gradient(180deg, rgba(8, 12, 24, .10), rgba(8, 12, 24, .36));
+}
+
+/* soft god-ray beams sweeping from above (the DNA-glow art mood) */
+body::after {
+  content: ""; position: fixed; inset: -12% -12% 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(101deg,
+      rgba(255, 255, 255, 0) 0 70px,
+      rgba(148, 197, 255, .030) 70px 108px,
+      rgba(255, 255, 255, 0) 108px 230px),
+    conic-gradient(from 176deg at 62% -14%,
+      rgba(255, 255, 255, 0) 0deg,
+      rgba(190, 225, 255, .11) 13deg,
+      rgba(255, 255, 255, 0) 27deg,
+      rgba(190, 225, 255, .085) 41deg,
+      rgba(255, 255, 255, 0) 60deg);
+  mix-blend-mode: screen;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .65) 46%, transparent 88%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .65) 46%, transparent 88%);
+  animation: raysSway 26s ease-in-out infinite alternate;
+}
+@keyframes raysSway {
+  from { transform: translateX(-1.6%) rotate(-.4deg); }
+  to   { transform: translateX(1.6%) rotate(.6deg); }
+}
+
+/* headline glow-up — the words float in light */
+.hero h1, .hero-sub {
+  text-shadow: 0 2px 26px rgba(4, 10, 24, .85), 0 0 46px rgba(45, 212, 191, .18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
+}
