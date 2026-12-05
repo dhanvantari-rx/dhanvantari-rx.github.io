@@ -69,7 +69,9 @@
       try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
     });
 
-    /* engagement: 60-second pharmacology quiz — real questions, real answers */
+    /* engagement: 60-second pharmacology quiz — real questions, real answers.
+       18-question bank; every visit draws 6 at random and shuffles the answer
+       order, so no two opens ever look the same. */
     const QUIZ = [
       { q: "Which enzymes does aspirin irreversibly block?",
         a: ["Cyclooxygenase (COX-1 & COX-2)", "ACE kinase", "The proton pump", "HMG-CoA reductase"], c: 0,
@@ -89,27 +91,72 @@
       { q: "Metformin's main therapeutic action is on…",
         a: ["Hepatic glucose production (AMPK pathway)", "Kidney tubules", "Lung β₂ receptors", "Stomach acid secretion"], c: 0,
         why: "It quiets the liver's glucose output via the AMPK / complex-I pathway — the flowchart in its report animates this." },
+      { q: "Which protein does atorvastatin inhibit?",
+        a: ["HMG-CoA reductase (HMGCR)", "Cyclooxygenase-2", "The proton pump", "VKORC1"], c: 0,
+        why: "HMGCR — the rate-limiting enzyme of cholesterol synthesis. Its target card shows the human HMGCR structure." },
+      { q: "Ibuprofen belongs to which chemical class?",
+        a: ["Salicylates", "Propionic acid derivatives", "Para-aminophenol derivatives", "Oxicams"], c: 1,
+        why: "Ibuprofen is a propionic-acid NSAID — that's its ATC (M01AE01) family too." },
+      { q: "Omeprazole blocks which pump to reduce stomach acid?",
+        a: ["H⁺/K⁺-ATPase (the gastric proton pump)", "Na⁺/K⁺-ATPase", "SERCA calcium pump", "CFTR chloride channel"], c: 0,
+        why: "It irreversibly inhibits the H⁺/K⁺-ATPase of gastric parietal cells — the proton pump." },
+      { q: "Azithromycin binds which bacterial structure?",
+        a: ["The 50S ribosomal subunit (23S rRNA)", "The cell wall", "DNA gyrase", "The folate pathway"], c: 0,
+        why: "It locks the peptidyl-transferase centre of the 50S subunit — bacterial protein synthesis freezes." },
+      { q: "Amlodipine relaxes blood vessels by blocking…",
+        a: ["L-type calcium channels (CACNA1C)", "β₁ receptors", "Angiotensin receptors", "Sodium channels"], c: 0,
+        why: "A dihydropyridine CCB — less Ca²⁺ enters vascular muscle, so vessels relax and pressure falls." },
+      { q: "Cetirizine blocks which receptor?",
+        a: ["Histamine H₁ receptor (HRH1)", "Muscarinic receptors", "Leukotriene receptors", "β₂ receptors"], c: 0,
+        why: "A second-generation H₁ antihistamine — that's why it calms sneezing and itching with little sedation." },
+      { q: "Most paracetamol metabolism happens in the…",
+        a: ["Liver (glucuronidation & sulfation)", "Kidneys", "Lungs", "Stomach wall"], c: 0,
+        why: "Hepatic conjugation — glucuronide and sulfate pathways; a small toxic fraction runs through CYP2E1 to NAPQI." },
+      { q: "CYP2C19 poor metabolizers should be cautious with…",
+        a: ["Clopidogrel", "Paracetamol", "Amlodipine", "Cetirizine"], c: 0,
+        why: "They make less active metabolite → weaker antiplatelet effect. The PGx panel flags this variant." },
+      { q: "Simvastatin's oral bioavailability is under 5% because…",
+        a: ["Extensive first-pass metabolism (it's a prodrug)", "It is poorly absorbed", "It is fully protein-bound", "It is destroyed by stomach acid"], c: 0,
+        why: "A prodrug with heavy first-pass handling — activated mainly in the liver, exactly where it's needed." },
+      { q: "A drug's “half-life” means…",
+        a: ["Time for plasma concentration to fall by half", "Time to reach peak concentration", "Half the dose is absorbed", "Duration of effect"], c: 0,
+        why: "t½ = time for plasma concentration to drop 50% — it drives how often a drug is dosed." },
+      { q: "Which receptor does clopidogrel block?",
+        a: ["The P2Y₁₂ ADP receptor", "COX-1", "The β₂ receptor", "The H₁ receptor"], c: 0,
+        why: "Its active metabolite irreversibly blocks P2Y₁₂ — platelets stop responding to ADP." },
+      { q: "Azithromycin's protein binding is best described as…",
+        a: ["Concentration-dependent (about 7–51%)", "Fixed at 99%", "Negligible", "Fixed at 50%"], c: 0,
+        why: "The label: binding falls from ~51% at low concentrations to ~7% at higher ones — dose-dependent." },
     ];
     (function wireQuiz() {
       const quizEl = document.getElementById("homeQuiz");
       const body = document.getElementById("quizBody");
       const foot = document.getElementById("quizFoot");
       if (!quizEl || !body || !foot) return;
+      /* fresh 6 every visit + shuffled option order (never the same twice) */
+      const draw = QUIZ.map(q => ({ q, r: Math.random() })).sort((a, b) => a.r - b.r)
+        .slice(0, 6).map(x => x.q);
+      window._quizDraw = draw;
       let i = 0, score = 0, answered = false;
       const paint = () => {
         answered = false;
-        if (i >= QUIZ.length) {
-          body.innerHTML = `<p class="quiz-done">🏆 Score: <b>${score} / ${QUIZ.length}</b> — ` +
+        if (i >= draw.length) {
+          body.innerHTML = `<p class="quiz-done">🏆 Score: <b>${score} / ${draw.length}</b> — ` +
             (score >= 5 ? "professor material!" : score >= 3 ? "solid pharmacology!" : "the reports will make you a pro!") +
             ` Now search any drug above and see the real science behind it.</p>`;
           foot.innerHTML = `<button type="button" class="btn btn-ghost quiz-restart">Play again ↻</button>`;
           return;
         }
-        const q = QUIZ[i];
+        const q = draw[i];
+        const shuffled = q.a.map((t, k) => ({ t, k }));
+        for (let x = shuffled.length - 1; x > 0; x--) {
+          const y = Math.floor(Math.random() * (x + 1));
+          const tmp = shuffled[x]; shuffled[x] = shuffled[y]; shuffled[y] = tmp;
+        }
         body.innerHTML = `<div class="quiz-q">${i + 1}. ${q.q}</div>
-          <div class="quiz-opts">${q.a.map((t, k) => `<button type="button" class="quiz-opt" data-k="${k}">${t}</button>`).join("")}</div>
+          <div class="quiz-opts">${shuffled.map(o => `<button type="button" class="quiz-opt" data-k="${o.k}">${o.t}</button>`).join("")}</div>
           <p class="quiz-why"></p>`;
-        foot.innerHTML = `<span class="quiz-progress">Question ${i + 1} / ${QUIZ.length} · score ${score}</span>`;
+        foot.innerHTML = `<span class="quiz-progress">Question ${i + 1} / ${draw.length} · score ${score}</span>`;
       };
       quizEl.addEventListener("click", (e) => {
         const t = e.target;
@@ -118,15 +165,15 @@
         const opt = t.closest && t.closest(".quiz-opt");
         if (!opt || answered) return;
         answered = true;
-        const k = Number(opt.dataset.k), q = QUIZ[i];
-        quizEl.querySelectorAll(".quiz-opt").forEach((b, idx) => {
-          b.classList.toggle("quiz-right", idx === q.c);
-          b.classList.toggle("quiz-wrong", idx === k && k !== q.c);
+        const k = Number(opt.dataset.k), q = draw[i];
+        quizEl.querySelectorAll(".quiz-opt").forEach(b => {
+          b.classList.toggle("quiz-right", Number(b.dataset.k) === q.c);
+          b.classList.toggle("quiz-wrong", Number(b.dataset.k) === k && k !== q.c);
         });
         if (k === q.c) score++;
         quizEl.querySelector(".quiz-why").innerHTML = (k === q.c ? "✅ " : "💡 ") + q.why;
         foot.innerHTML = `<button type="button" class="btn btn-primary quiz-next">` +
-          (i + 1 >= QUIZ.length ? "See score →" : "Next question →") + `</button>
+          (i + 1 >= draw.length ? "See score →" : "Next question →") + `</button>
           <span class="quiz-progress">score ${score}</span>`;
       });
       paint();

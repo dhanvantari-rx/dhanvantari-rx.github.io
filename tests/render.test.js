@@ -427,9 +427,11 @@ const assert = (cond, label) => {
   if (quiz) {
     const opts = quiz.querySelectorAll(".quiz-opt");
     assert(opts.length === 4, "quiz presents 4 real-answer options");
+    assert((window._quizDraw || []).length === 6,
+      "quiz draws 6 fresh randomized questions every visit (from an 18-question bank)");
     if (opts.length === 4) {
       opts[0].click();
-      assert(quiz.querySelector(".quiz-right") && /✅/.test(quiz.querySelector(".quiz-why").innerHTML),
+      assert(quiz.querySelector(".quiz-right") && (quiz.querySelector(".quiz-why").innerHTML || "").length > 3,
         "quiz answers get instant feedback");
       const next = quiz.querySelector(".quiz-next");
       if (next) next.click();
