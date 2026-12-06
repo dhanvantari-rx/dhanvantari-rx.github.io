@@ -2676,8 +2676,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <h3 class="quiz-title">Warm up before you explore</h3>
         <p class="quiz-sub">Real questions from the same verified science behind every report.</p>
       </div>
-      <div class="quiz-body" id="quizBody"><div class="quiz-q">1. Azithromycin binds which bacterial structure?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">The folate pathway</button><button type="button" class="quiz-opt" data-k="2">DNA gyrase</button><button type="button" class="quiz-opt" data-k="1">The cell wall</button><button type="button" class="quiz-opt" data-k="0">The 50S ribosomal subunit (23S rRNA)</button></div>
+      <div class="quiz-body" id="quizBody"><div class="quiz-q">1. Simvastatin's oral bioavailability is under 5% because…</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">It is destroyed by stomach acid</button><button type="button" class="quiz-opt" data-k="2">It is fully protein-bound</button><button type="button" class="quiz-opt" data-k="0">Extensive first-pass metabolism (it's a prodrug)</button><button type="button" class="quiz-opt" data-k="1">It is poorly absorbed</button></div>
           <p class="quiz-why"></p></div>
       <div class="quiz-foot" id="quizFoot"><div class="quiz-pips" aria-hidden="true"><span class="quiz-pip now"></span><span class="quiz-pip"></span><span class="quiz-pip"></span><span class="quiz-pip"></span><span class="quiz-pip"></span><span class="quiz-pip"></span></div><span class="quiz-progress">score 0</span></div>
     </div>
@@ -3066,7 +3066,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 227.8677887119999)">
+    <g id="admeParticle" opacity="1" transform="translate(170 214.37363159600008)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -8865,17 +8865,100 @@ window.MOLECULAR = (function () {
       const body = document.getElementById("quizBody");
       const foot = document.getElementById("quizFoot");
       if (!quizEl || !body || !foot) return;
-      /* GUARANTEED freshness: 30-question bank; consecutive visits NEVER repeat
-         questions (the last draw is remembered), and answer order shuffles. */
+      /* ---- question FACTORY: our own verified data combined thousands of ways ----
+         PK values, targets and PDB structures (the same ones the site shows) feed
+         fresh question templates on every single visit. */
+      const FACTS = [
+        { n: "Aspirin", f: 68, ft: "68% (intact aspirin)", t: 0.3, tt: "15–20 minutes", pb: "80–90%", tg: "COX-1 & COX-2 (PTGS1/PTGS2)" },
+        { n: "Paracetamol", f: 76, ft: "63–89%", t: 2.5, tt: "2–3 hours", pb: "10–25%", tg: "COX enzymes (central)" },
+        { n: "Ibuprofen", f: 80, ft: "about 80%", t: 2, tt: "about 2 hours", pb: "99%", tg: "COX-1 & COX-2" },
+        { n: "Warfarin", f: 100, ft: "nearly 100%", t: 40, tt: "about 40 hours", pb: "99%", tg: "VKORC1 (vitamin K epoxide reductase)" },
+        { n: "Metformin", f: 55, ft: "50–60%", t: 5, tt: "4–6 hours", pb: "≈ 0% (not bound)", tg: "the AMPK pathway (hepatic)" },
+        { n: "Clopidogrel", f: 0, ft: "low (prodrug)", t: 8, tt: "about 8 hours (active metabolite)", pb: "98% (active metabolite)", tg: "P2Y12 platelet receptors" },
+        { n: "Atorvastatin", f: 14, ft: "14%", t: 14, tt: "about 14 hours", pb: "98%", tg: "HMG-CoA reductase (HMGCR)" },
+        { n: "Simvastatin", f: 5, ft: "under 5% (prodrug)", t: 2, tt: "about 2 hours", pb: "95%", tg: "HMG-CoA reductase (HMGCR)" },
+        { n: "Amlodipine", f: 77, ft: "64–90%", t: 40, tt: "30–50 hours", pb: "97.5%", tg: "L-type calcium channels (CACNA1C)" },
+        { n: "Omeprazole", f: 35, ft: "30–40%", t: 1, tt: "0.5–1 hour", pb: "95%", tg: "H⁺/K⁺-ATPase proton pumps" },
+        { n: "Cetirizine", f: 70, ft: "about 70%", t: 8, tt: "about 8 hours", pb: "88–96%", tg: "H₁ histamine receptors" },
+        { n: "Azithromycin", f: 38, ft: "38%", t: 68, tt: "68 hours", pb: "7–51% (concentration-dependent)", tg: "the bacterial 50S ribosomal subunit" },
+        { n: "Fluconazole", f: 90, ft: "about 90%", t: 30, tt: "about 30 hours", pb: "about 12%", tg: "fungal CYP51 (lanosterol demethylase)" },
+        { n: "Digoxin", f: 75, ft: "70–80%", t: 38, tt: "36–40 hours", pb: "20–25%", tg: "cardiac Na⁺/K⁺-ATPase" },
+        { n: "Amoxicillin", f: 80, ft: "about 80%", t: 1.3, tt: "about 1.3 hours", pb: "about 20%", tg: "penicillin-binding proteins (bacterial)" },
+      ];
+      const GENE2ST = { PTGS1: "1PTH", PTGS2: "5F1A", CYP2C9: "1OG5", CYP2C19: "4GQS", VKORC1: "3KP8", HMGCR: "1HWK", CACNA1C: "7JPX", P2RY12: "4PXZ", HRH1: "3RZE", ATP4A: "7W47", PRKAA1: "4RER" };
+      const pickSome = (arr, n, exclude) => {
+        const c = arr.filter(x => x !== exclude);
+        return c.map(x => ({ x, r: Math.random() })).sort((a, b) => a.r - b.r).slice(0, n).map(o => o.x);
+      };
+      const factory = () => {
+        const out = [];
+        for (let k = 0; k < 5; k++) {
+          const four = pickSome(FACTS.filter(d => d.f > 0), 4);
+          const best = four.slice().sort((a, b) => b.f - a.f)[0];
+          out.push({
+            q: "Which of these drugs has the HIGHEST oral bioavailability?",
+            a: four.map(d => d.n), c: four.indexOf(best),
+            why: best.n + ": bioavailability " + best.ft + " — the highest of these four (site PK table).",
+          });
+        }
+        pickSome(FACTS, 8).forEach(d => {
+          const wrongs = pickSome(FACTS.filter(x => Math.abs(x.t - d.t) > d.t * 0.5 + 0.5), 3);
+          if (wrongs.length < 3) return;
+          out.push({
+            q: "Which of these drugs has a half-life of about " + d.tt.replace("about ", "") + "?",
+            a: [d.n].concat(wrongs.map(x => x.n)), c: 0,
+            why: "Label data: " + d.n + " t½ " + d.tt + " — the others last very different lengths of time.",
+          });
+        });
+        out.push({
+          q: "Which of these drugs is essentially NOT protein-bound?",
+          a: ["Metformin", "Warfarin", "Ibuprofen", "Atorvastatin"], c: 0,
+          why: "Metformin circulates almost entirely free (≈ 0% bound) — warfarin/ibuprofen/atorvastatin are 95–99% bound.",
+        });
+        ["Warfarin", "Ibuprofen"].forEach((bound, idx) => {
+          const wrongs = pickSome(FACTS.filter(x => x.pb.indexOf("9") !== 0 && x.n !== bound), 3);
+          if (wrongs.length < 3) return;
+          out.push({
+            q: "Which drug is about 99% protein-bound?",
+            a: [bound].concat(wrongs.map(x => x.n)), c: 0,
+            why: bound + " is ~99% protein-bound (only free drug is active) — the distractors bind far less.",
+          });
+        });
+        const genes = Object.keys(GENE2ST);
+        pickSome(genes, 6).forEach(g => {
+          const st = GENE2ST[g];
+          const wrongs = pickSome(genes.filter(x => x !== g).map(x => GENE2ST[x]), 3);
+          out.push({
+            q: "Which structure in the site is linked to " + g + "?",
+            a: [st].concat(wrongs), c: 0,
+            why: "The site links " + g + " → " + st + " (RCSB PDB). Structure IDs are pinned to their genes.",
+          });
+        });
+        pickSome(FACTS, 6).forEach(d => {
+          const wrongs = pickSome(FACTS.filter(x => x.tg !== d.tg), 3);
+          if (wrongs.length < 3) return;
+          out.push({
+            q: "Which drug works mainly by acting on " + d.tg + "?",
+            a: [d.n].concat(wrongs.map(x => x.n)), c: 0,
+            why: d.n + "'s primary target is " + d.tg + " — the mechanism shown on its report.",
+          });
+        });
+        return out;
+      };
+      /* GUARANTEED freshness: bank + factory pool; a visit memory (question + its
+         option set, capped) ensures consecutive opens never repeat a question. */
       const seenKey = "dh_quiz_seen";
+      const token = q => q.q + "||" + q.a.join("|");
       const newDraw = () => {
         let seen = [];
         try { seen = JSON.parse(window.localStorage.getItem(seenKey) || "[]"); } catch (e) {}
-        const fresh = QUIZ.filter(q => seen.indexOf(q.q) === -1);
-        const pool = fresh.length >= 6 ? fresh : QUIZ.slice();
-        const d = pool.map(q => ({ q, r: Math.random() })).sort((a, b) => a.r - b.r)
+        const pool = QUIZ.concat(factory());
+        let fresh = pool.filter(q => seen.indexOf(token(q)) === -1);
+        if (fresh.length < 6) { seen = []; fresh = pool; }
+        const d = fresh.map(q => ({ q, r: Math.random() })).sort((a, b) => a.r - b.r)
           .slice(0, 6).map(x => x.q);
-        try { window.localStorage.setItem(seenKey, JSON.stringify(d.map(q => q.q))); } catch (e) {}
+        const next = seen.concat(d.map(token)).slice(-400);
+        try { window.localStorage.setItem(seenKey, JSON.stringify(next)); } catch (e) {}
         return d;
       };
       let draw = newDraw();
