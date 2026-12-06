@@ -127,16 +127,61 @@
       { q: "Azithromycin's protein binding is best described as…",
         a: ["Concentration-dependent (about 7–51%)", "Fixed at 99%", "Negligible", "Fixed at 50%"], c: 0,
         why: "The label: binding falls from ~51% at low concentrations to ~7% at higher ones — dose-dependent." },
+      { q: "What is a prodrug?",
+        a: ["A drug activated by metabolism in the body", "A drug that is destroyed by the liver", "A slower-release tablet", "A drug given only by injection"], c: 0,
+        why: "Clopidogrel and simvastatin are prodrugs — the body converts them into their active forms." },
+      { q: "Which blood cells does aspirin affect?",
+        a: ["Platelets", "Red blood cells", "Neutrophils", "Lymphocytes"], c: 0,
+        why: "Aspirin irreversibly blocks COX-1 in platelets → thromboxane A₂ falls → platelets can't aggregate." },
+      { q: "“First-pass metabolism” means…",
+        a: ["Metabolism before the drug reaches systemic circulation", "The first hour after dosing", "Metabolism in the kidneys", "The first dose of a course"], c: 0,
+        why: "Gut wall and liver process the drug on its first trip from the intestine — it lowers bioavailability." },
+      { q: "Why is ibuprofen often taken with food?",
+        a: ["To reduce stomach irritation", "To double its potency", "To slow the kidneys", "To bind it to protein"], c: 0,
+        why: "Food or milk reduces GI upset — the same advice shown in its Food-advice row." },
+      { q: "When should omeprazole be taken?",
+        a: ["30–60 minutes before a meal", "At bedtime only", "With the meal", "Every hour"], c: 0,
+        why: "Proton pumps are most active when eating — dose before the meal (ideally breakfast)." },
+      { q: "An IC50 value tells you…",
+        a: ["The concentration that inhibits 50% of the target's activity", "The lethal dose", "The half-life", "The tablet strength"], c: 0,
+        why: "Lower IC50 = less drug needed for the same effect — our chips show measured IC50 with Ki/Kd breakdowns." },
+      { q: "Calcium-channel blockers restrict which ion?",
+        a: ["Ca²⁺ (calcium)", "Na⁺ (sodium)", "K⁺ (potassium)", "Cl⁻ (chloride)"], c: 0,
+        why: "Blocking Ca²⁺ entry relaxes vascular muscle — blood pressure falls." },
+      { q: "Grapefruit juice strongly affects which statins?",
+        a: ["Simvastatin & atorvastatin", "All statins equally", "None", "Pravastatin only"], c: 0,
+        why: "Grapefruit inhibits CYP3A4 — levels of simvastatin/atorvastatin can rise dangerously." },
+      { q: "ADME stands for…",
+        a: ["Absorption, Distribution, Metabolism, Excretion", "Analysis of Drug Molecular Effects", "Acute Drug Maximum Exposure", "Active Drug Metabolite Estimate"], c: 0,
+        why: "The four journeys every drug makes through the body — animated in the ADME movie on every report." },
+      { q: "Why is warfarin monitored with INR?",
+        a: ["Its effect varies with diet, genes and other drugs", "It disappears in one hour", "It must be monitored hourly", "INR measures liver size"], c: 0,
+        why: "INR tracks clotting time — vitamin K intake, CYP2C9/VKORC1 genetics and interactions all shift the dose." },
+      { q: "Cetirizine is mainly used for…",
+        a: ["Allergic symptoms — sneezing, itching, hives", "Lowering cholesterol", "Treating ulcers", "Bacterial infections"], c: 0,
+        why: "A second-generation H₁ antihistamine — relief with little sedation." },
     ];
     (function wireQuiz() {
       const quizEl = document.getElementById("homeQuiz");
       const body = document.getElementById("quizBody");
       const foot = document.getElementById("quizFoot");
       if (!quizEl || !body || !foot) return;
-      /* fresh 6 every visit + shuffled option order (never the same twice) */
-      const draw = QUIZ.map(q => ({ q, r: Math.random() })).sort((a, b) => a.r - b.r)
-        .slice(0, 6).map(x => x.q);
+      /* GUARANTEED freshness: 30-question bank; consecutive visits NEVER repeat
+         questions (the last draw is remembered), and answer order shuffles. */
+      const seenKey = "dh_quiz_seen";
+      const newDraw = () => {
+        let seen = [];
+        try { seen = JSON.parse(window.localStorage.getItem(seenKey) || "[]"); } catch (e) {}
+        const fresh = QUIZ.filter(q => seen.indexOf(q.q) === -1);
+        const pool = fresh.length >= 6 ? fresh : QUIZ.slice();
+        const d = pool.map(q => ({ q, r: Math.random() })).sort((a, b) => a.r - b.r)
+          .slice(0, 6).map(x => x.q);
+        try { window.localStorage.setItem(seenKey, JSON.stringify(d.map(q => q.q))); } catch (e) {}
+        return d;
+      };
+      let draw = newDraw();
       window._quizDraw = draw;
+      window._quizBank = QUIZ;
       let i = 0, score = 0, answered = false, streak = 0, best = 0;
       const pips = () => `<div class="quiz-pips" aria-hidden="true">${draw.map((_, k) =>
         `<span class="quiz-pip${k < i ? " on" : k === i ? " now" : ""}"></span>`).join("")}</div>`;
@@ -180,7 +225,12 @@
       };
       quizEl.addEventListener("click", (e) => {
         const t = e.target;
-        if (t.closest && t.closest(".quiz-restart")) { i = 0; score = 0; paint(); return; }
+        if (t.closest && t.closest(".quiz-restart")) {
+          i = 0; score = 0; streak = 0; best = 0;
+          draw = newDraw();
+          window._quizDraw = draw;
+          paint(); return;
+        }
         if (t.closest && t.closest(".quiz-next")) { i++; paint(); return; }
         const opt = t.closest && t.closest(".quiz-opt");
         if (!opt || answered) return;
