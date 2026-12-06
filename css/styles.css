@@ -2631,3 +2631,9 @@ body::after {
 }
 .glance { gap: 8px; margin: 2px 0 18px; }
 .glance-chip { padding: 8px 13px; border-radius: 13px; font-size: 11.5px; }
+
+/* ============ v56 · ribbon alignment fix: v48 column-direction must reset ============ */
+.sec-nav {
+  flex-direction: row; justify-content: flex-start; align-items: center;
+}
+.sec-nav-link { flex: 0 0 auto; }
