@@ -697,20 +697,20 @@
       <section class="card report-section wide" id="sec-papers">
         <div class="sec-head"><span class="sec-num">15</span><h2>Research &amp; Literature</h2>
           <span class="sec-tag">real papers · read at the source</span></div>
-        <div class="research-box" data-drug="${d.name}">
-          <p class="res-intro">Search real research papers about <b>${d.name}</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
+        <div class="research-box" data-drug="${d.displayName || d.name}">
+          <p class="res-intro">Search real research papers about <b>${d.displayName || d.name}</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
           <div class="res-row">
-            <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. ${d.name} mechanism" aria-label="Search research papers">
+            <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. ${d.displayName || d.name} mechanism" aria-label="Search research papers">
             <button type="button" class="btn btn-primary res-go">Find papers</button>
           </div>
           <div class="res-chips">
-            <button type="button" class="res-chip" data-q="${d.name} mechanism of action">Mechanism</button>
-            <button type="button" class="res-chip" data-q="${d.name} pharmacokinetics">Pharmacokinetics</button>
-            <button type="button" class="res-chip" data-q="${d.name} clinical trial">Clinical evidence</button>
-            <button type="button" class="res-chip" data-q="${d.name} adverse effects">Safety</button>
-            <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">PubMed</a>
-            <a class="res-chip res-out" href="https://europepmc.org/search?query=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">Europe PMC</a>
-            <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">Google Scholar</a>
+            <button type="button" class="res-chip" data-q="${d.displayName || d.name} mechanism of action">Mechanism</button>
+            <button type="button" class="res-chip" data-q="${d.displayName || d.name} pharmacokinetics">Pharmacokinetics</button>
+            <button type="button" class="res-chip" data-q="${d.displayName || d.name} clinical trial">Clinical evidence</button>
+            <button type="button" class="res-chip" data-q="${d.displayName || d.name} adverse effects">Safety</button>
+            <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">PubMed</a>
+            <a class="res-chip res-out" href="https://europepmc.org/search?query=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Europe PMC</a>
+            <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Google Scholar</a>
           </div>
           <div class="paper-results"></div>
         </div>
@@ -720,8 +720,8 @@
       <section class="card report-section wide" id="sec-quiz">
         <div class="sec-head"><span class="sec-num">16</span><h2>Test Yourself</h2>
           <span class="sec-tag">questions generated from this report's own data</span></div>
-        <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>${d.name}</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
-        <div class="selfquiz-box" id="selfQuiz" data-drug="${d.name}">
+        <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>${d.displayName || d.name}</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
+        <div class="selfquiz-box" id="selfQuiz" data-drug="${d.displayName || d.name}">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
           <div class="quiz-body"></div>
           <div class="quiz-foot"></div>
