@@ -2676,8 +2676,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <h3 class="quiz-title">Warm up before you explore</h3>
         <p class="quiz-sub">Real questions from the same verified science behind every report.</p>
       </div>
-      <div class="quiz-body" id="quizBody"><div class="quiz-q">1. Why is warfarin monitored with INR?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="1">It disappears in one hour</button><button type="button" class="quiz-opt" data-k="0">Its effect varies with diet, genes and other drugs</button><button type="button" class="quiz-opt" data-k="2">It must be monitored hourly</button><button type="button" class="quiz-opt" data-k="3">INR measures liver size</button></div>
+      <div class="quiz-body" id="quizBody"><div class="quiz-q">1. Azithromycin binds which bacterial structure?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">The folate pathway</button><button type="button" class="quiz-opt" data-k="2">DNA gyrase</button><button type="button" class="quiz-opt" data-k="1">The cell wall</button><button type="button" class="quiz-opt" data-k="0">The 50S ribosomal subunit (23S rRNA)</button></div>
           <p class="quiz-why"></p></div>
       <div class="quiz-foot" id="quizFoot"><div class="quiz-pips" aria-hidden="true"><span class="quiz-pip now"></span><span class="quiz-pip"></span><span class="quiz-pip"></span><span class="quiz-pip"></span><span class="quiz-pip"></span><span class="quiz-pip"></span></div><span class="quiz-progress">score 0</span></div>
     </div>
@@ -3066,7 +3066,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 209.42456668399996)">
+    <g id="admeParticle" opacity="1" transform="translate(170 227.8677887119999)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -8856,6 +8856,9 @@ window.MOLECULAR = (function () {
       { q: "Cetirizine is mainly used for…",
         a: ["Allergic symptoms — sneezing, itching, hives", "Lowering cholesterol", "Treating ulcers", "Bacterial infections"], c: 0,
         why: "A second-generation H₁ antihistamine — relief with little sedation." },
+      { q: "Which route gives 100% bioavailability?",
+        a: ["Intravenous (IV) injection", "Oral tablet", "Sublingual", "Topical gel"], c: 0,
+        why: "IV enters the circulation directly — no absorption or first-pass losses. That's the definition of F = 100%." },
     ];
     (function wireQuiz() {
       const quizEl = document.getElementById("homeQuiz");

@@ -160,6 +160,9 @@
       { q: "Cetirizine is mainly used for…",
         a: ["Allergic symptoms — sneezing, itching, hives", "Lowering cholesterol", "Treating ulcers", "Bacterial infections"], c: 0,
         why: "A second-generation H₁ antihistamine — relief with little sedation." },
+      { q: "Which route gives 100% bioavailability?",
+        a: ["Intravenous (IV) injection", "Oral tablet", "Sublingual", "Topical gel"], c: 0,
+        why: "IV enters the circulation directly — no absorption or first-pass losses. That's the definition of F = 100%." },
     ];
     (function wireQuiz() {
       const quizEl = document.getElementById("homeQuiz");
