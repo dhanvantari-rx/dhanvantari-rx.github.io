@@ -2550,6 +2550,23 @@ body::after {
 @media (max-width: 920px) {
   .db-overview { grid-template-columns: 1fr; }
 }
+
+/* ============ v52 · sidebar fits ALL 17 entries + visible scrollbar ============ */
+.sec-nav {
+  gap: 1px; padding: 10px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 212, 191, .5) transparent;
+}
+.sec-nav::-webkit-scrollbar { width: 6px; }
+.sec-nav::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, .45); border-radius: 999px; }
+.sec-nav::-webkit-scrollbar-track { background: rgba(255, 255, 255, .05); border-radius: 999px; }
+.sec-nav-link {
+  padding: 6px 10px; font-size: 12.5px;
+}
+.sec-nav-link b {
+  width: 18px; height: 18px; font-size: 9.5px;
+}
+.sec-nav-search { margin: 2px 2px 8px; padding: 8px 12px; }
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -3251,7 +3268,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 213.1297885670002)">
+    <g id="admeParticle" opacity="1" transform="translate(170 210.45735818000014)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3866,8 +3883,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. Which food interaction is recorded for Aspirin?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="0">May be taken with or without food</button><button type="button" class="quiz-opt" data-k="3">Take with food or milk to reduce stomach irritation</button><button type="button" class="quiz-opt" data-k="2">Keep vitamin K intake consistent (green leafy vegetables)</button><button type="button" class="quiz-opt" data-k="1">Take with food or milk to reduce GI upset</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. What is Aspirin's primary target?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="0">Bacterial 50S ribosomal subunit (23S rRNA)</button><button type="button" class="quiz-opt" data-k="3">Histamine H₁ receptor (HRH1)</button><button type="button" class="quiz-opt" data-k="1">Vitamin K epoxide reductase (VKORC1)</button><button type="button" class="quiz-opt" data-k="2">Cyclooxygenase-1 &amp; 2 (COX-1/COX-2)</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
