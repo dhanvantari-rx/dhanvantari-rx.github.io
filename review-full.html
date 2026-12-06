@@ -2425,6 +2425,31 @@ body::after {
   background: transparent; border-style: dashed; color: var(--teal); font-weight: 700;
 }
 .res-label:hover { transform: none; color: var(--teal); }
+
+/* ============ v45 · readability sweep — every text surface reads over the art ============ */
+#results .explore-more {
+  background: rgba(15, 23, 42, .92);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.explore-hint { color: #cdd9ea; }
+#results .disclaimer {
+  background: rgba(15, 23, 42, .93);
+  color: #cdd9ea;
+}
+.paper-card {
+  background: rgba(17, 26, 45, .93);
+  border-color: rgba(255, 255, 255, .15);
+}
+.paper-card b { color: var(--text); }
+.paper-card span { color: #c2d0e2; }
+.paper-card em { color: #7defe2; }
+.paper-note { background: rgba(17, 26, 45, .88); color: #cdd9ea; }
+.quiz-why { color: #c2d0e2; }
+#results .book-card { background: rgba(17, 26, 45, .92); border-color: rgba(255, 255, 255, .14); }
+#results .book-title { color: var(--text); }
+#results .book-author { color: #c2d0e2; }
+.try-row, .try-label { color: #cdd9ea; }
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -3103,7 +3128,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 211.709730587)">
+    <g id="admeParticle" opacity="1" transform="translate(170 220.69767500300006)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3718,8 +3743,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. How is Aspirin protein-bound?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">≈ 99% (albumin)</button><button type="button" class="quiz-opt" data-k="2">≥ 98%</button><button type="button" class="quiz-opt" data-k="1">10–25%</button><button type="button" class="quiz-opt" data-k="0">80–90% (salicylate → albumin)</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. Which structure is linked to Aspirin's main target?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="2">3RZE</button><button type="button" class="quiz-opt" data-k="3">7W47</button><button type="button" class="quiz-opt" data-k="0">7JPX</button><button type="button" class="quiz-opt" data-k="1">1PTH</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
