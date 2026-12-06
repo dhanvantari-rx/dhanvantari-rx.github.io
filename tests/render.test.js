@@ -430,6 +430,9 @@ const assert = (cond, label) => {
       "Research & Literature section (sec-papers) + live PubMed search wired in main.js");
     assert(src.indexOf('id="sec-quiz"') > -1 && src.indexOf("mountSelfQuiz") > -1 && src.indexOf("QUIZSELF") > -1,
       "Self-test quiz section (sec-quiz) + drug-data quiz engine wired in main.js");
+    ["ScienceDirect", "Scopus", "Elsevier", "Springer", "Web of Science", "Nature", "Wiley", "Semantic Scholar"].forEach(j => {
+      assert(src.indexOf(j) > -1, "journal deep-link present: " + j);
+    });
     assert(fs.readFileSync(path.join(ROOT, "index.html"), "utf8").indexOf('id="homeQuiz"') === -1,
       "hero quiz removed from the search area — quiz lives in the drug report now");
   }

@@ -2420,6 +2420,11 @@ body::after {
 .paper-card span { color: #b9c7dc; }
 .paper-note { color: #c3d2e4; border-color: rgba(255, 255, 255, .25); }
 #sec-quiz .muted { color: #c3d2e4; }
+.res-label {
+  cursor: default; text-transform: uppercase; letter-spacing: .8px; font-size: 10px;
+  background: transparent; border-style: dashed; color: var(--teal); font-weight: 700;
+}
+.res-label:hover { transform: none; color: var(--teal); }
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -3098,7 +3103,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 210.50999186000004)">
+    <g id="admeParticle" opacity="1" transform="translate(170 211.709730587)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3681,6 +3686,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
             <button type="button" class="btn btn-primary res-go">Find papers</button>
           </div>
           <div class="res-chips">
+            <span class="res-chip res-label">Quick searches</span>
             <button type="button" class="res-chip" data-q="Aspirin mechanism of action">Mechanism</button>
             <button type="button" class="res-chip" data-q="Aspirin pharmacokinetics">Pharmacokinetics</button>
             <button type="button" class="res-chip" data-q="Aspirin clinical trial">Clinical evidence</button>
@@ -3688,6 +3694,18 @@ the ADME movie run in the <b>live preview panel</b>.</div>
             <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=Aspirin" target="_blank" rel="noopener">PubMed</a>
             <a class="res-chip res-out" href="https://europepmc.org/search?query=Aspirin" target="_blank" rel="noopener">Europe PMC</a>
             <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=Aspirin" target="_blank" rel="noopener">Google Scholar</a>
+          </div>
+          <div class="res-chips">
+            <span class="res-chip res-label">Journals &amp; databases</span>
+            <a class="res-chip res-out" href="https://www.sciencedirect.com/search?qs=Aspirin" target="_blank" rel="noopener">ScienceDirect</a>
+            <a class="res-chip res-out" href="https://www.elsevier.com/search?query=Aspirin" target="_blank" rel="noopener">Elsevier</a>
+            <a class="res-chip res-out" href="https://www.scopus.com/results/results.uri?src=s&amp;st1=Aspirin&amp;s=TITLE-ABS-KEY(Aspirin)&amp;origin=searchbasic" target="_blank" rel="noopener">Scopus</a>
+            <a class="res-chip res-out" href="https://link.springer.com/search?query=Aspirin" target="_blank" rel="noopener">Springer</a>
+            <a class="res-chip res-out" href="https://www.webofscience.com/wos/woscc/basic-search" target="_blank" rel="noopener">Web of Science</a>
+            <a class="res-chip res-out" href="https://www.nature.com/search?q=Aspirin" target="_blank" rel="noopener">Nature</a>
+            <a class="res-chip res-out" href="https://onlinelibrary.wiley.com/action/doSearch?AllField=Aspirin" target="_blank" rel="noopener">Wiley</a>
+            <a class="res-chip res-out" href="https://www.semanticscholar.org/search?q=Aspirin" target="_blank" rel="noopener">Semantic Scholar</a>
+            <a class="res-chip res-out" href="https://www.ncbi.nlm.nih.gov/pmc/?term=Aspirin" target="_blank" rel="noopener">PubMed Central</a>
           </div>
           <div class="paper-results"></div>
         </div>
@@ -3700,8 +3718,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. Which drug class does Aspirin belong to?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">Piperazine antihistamines</button><button type="button" class="quiz-opt" data-k="1">Proton-pump inhibitors</button><button type="button" class="quiz-opt" data-k="2">Biguanides</button><button type="button" class="quiz-opt" data-k="0">Salicylates</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. How is Aspirin protein-bound?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">≈ 99% (albumin)</button><button type="button" class="quiz-opt" data-k="2">≥ 98%</button><button type="button" class="quiz-opt" data-k="1">10–25%</button><button type="button" class="quiz-opt" data-k="0">80–90% (salicylate → albumin)</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
@@ -9470,6 +9488,7 @@ window.MOLECULAR = (function () {
             <button type="button" class="btn btn-primary res-go">Find papers</button>
           </div>
           <div class="res-chips">
+            <span class="res-chip res-label">Quick searches</span>
             <button type="button" class="res-chip" data-q="${d.displayName || d.name} mechanism of action">Mechanism</button>
             <button type="button" class="res-chip" data-q="${d.displayName || d.name} pharmacokinetics">Pharmacokinetics</button>
             <button type="button" class="res-chip" data-q="${d.displayName || d.name} clinical trial">Clinical evidence</button>
@@ -9477,6 +9496,18 @@ window.MOLECULAR = (function () {
             <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">PubMed</a>
             <a class="res-chip res-out" href="https://europepmc.org/search?query=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Europe PMC</a>
             <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Google Scholar</a>
+          </div>
+          <div class="res-chips">
+            <span class="res-chip res-label">Journals &amp; databases</span>
+            <a class="res-chip res-out" href="https://www.sciencedirect.com/search?qs=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">ScienceDirect</a>
+            <a class="res-chip res-out" href="https://www.elsevier.com/search?query=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Elsevier</a>
+            <a class="res-chip res-out" href="https://www.scopus.com/results/results.uri?src=s&amp;st1=${encodeURIComponent(d.displayName || d.name || "")}&amp;s=TITLE-ABS-KEY(${encodeURIComponent(d.displayName || d.name || "")})&amp;origin=searchbasic" target="_blank" rel="noopener">Scopus</a>
+            <a class="res-chip res-out" href="https://link.springer.com/search?query=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Springer</a>
+            <a class="res-chip res-out" href="https://www.webofscience.com/wos/woscc/basic-search" target="_blank" rel="noopener">Web of Science</a>
+            <a class="res-chip res-out" href="https://www.nature.com/search?q=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Nature</a>
+            <a class="res-chip res-out" href="https://onlinelibrary.wiley.com/action/doSearch?AllField=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Wiley</a>
+            <a class="res-chip res-out" href="https://www.semanticscholar.org/search?q=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Semantic Scholar</a>
+            <a class="res-chip res-out" href="https://www.ncbi.nlm.nih.gov/pmc/?term=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">PubMed Central</a>
           </div>
           <div class="paper-results"></div>
         </div>

@@ -704,6 +704,7 @@
             <button type="button" class="btn btn-primary res-go">Find papers</button>
           </div>
           <div class="res-chips">
+            <span class="res-chip res-label">Quick searches</span>
             <button type="button" class="res-chip" data-q="${d.displayName || d.name} mechanism of action">Mechanism</button>
             <button type="button" class="res-chip" data-q="${d.displayName || d.name} pharmacokinetics">Pharmacokinetics</button>
             <button type="button" class="res-chip" data-q="${d.displayName || d.name} clinical trial">Clinical evidence</button>
@@ -711,6 +712,18 @@
             <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">PubMed</a>
             <a class="res-chip res-out" href="https://europepmc.org/search?query=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Europe PMC</a>
             <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Google Scholar</a>
+          </div>
+          <div class="res-chips">
+            <span class="res-chip res-label">Journals &amp; databases</span>
+            <a class="res-chip res-out" href="https://www.sciencedirect.com/search?qs=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">ScienceDirect</a>
+            <a class="res-chip res-out" href="https://www.elsevier.com/search?query=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Elsevier</a>
+            <a class="res-chip res-out" href="https://www.scopus.com/results/results.uri?src=s&amp;st1=${encodeURIComponent(d.displayName || d.name || "")}&amp;s=TITLE-ABS-KEY(${encodeURIComponent(d.displayName || d.name || "")})&amp;origin=searchbasic" target="_blank" rel="noopener">Scopus</a>
+            <a class="res-chip res-out" href="https://link.springer.com/search?query=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Springer</a>
+            <a class="res-chip res-out" href="https://www.webofscience.com/wos/woscc/basic-search" target="_blank" rel="noopener">Web of Science</a>
+            <a class="res-chip res-out" href="https://www.nature.com/search?q=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Nature</a>
+            <a class="res-chip res-out" href="https://onlinelibrary.wiley.com/action/doSearch?AllField=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Wiley</a>
+            <a class="res-chip res-out" href="https://www.semanticscholar.org/search?q=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Semantic Scholar</a>
+            <a class="res-chip res-out" href="https://www.ncbi.nlm.nih.gov/pmc/?term=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">PubMed Central</a>
           </div>
           <div class="paper-results"></div>
         </div>
