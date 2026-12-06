@@ -939,17 +939,20 @@
 
   function identityGrid(d) {
     const c = d.clinical, ch = d.chembl, p = d.pubchem;
-    // synonyms first (PubChem relevance order), then a few real label brands —
-    // never one random store-brand product standing alone
+    // synonyms first (PubChem relevance order), then a couple of real label brands —
+    // never a random store-brand product; keep digit-leading chemical names (2-Acetoxy…)
     const seen = new Set();
+    const pretty = w => String(w).replace(/\b[A-Z]{2,}\b/g, m => m[0] + m.slice(1).toLowerCase());
     const synClean = p.synonyms.filter(s => {
       const k = String(s).toLowerCase();
-      if (!s || s.length > 48 || /^\d/.test(s) || /^[\d\s\-]+$/.test(s) || seen.has(k)) return false;
+      if (!s || s.length > 48 || /^\d{4,}/.test(s) || /^[\d\s\-./]+$/.test(s) || seen.has(k)) return false;
       if (d.displayName && k === d.displayName.toLowerCase()) return false;
       seen.add(k); return true;
-    });
-    const labelBrands = ((c && c.brandNames) || []).filter(b => b && !seen.has(String(b).toLowerCase())).slice(0, 3);
-    const brands = synClean.slice(0, 6).concat(labelBrands);
+    }).map(pretty);
+    const labelBrands = ((c && c.brandNames) || [])
+      .filter(b => b && b.length <= 22 && b.trim().split(/\s+/).length <= 2 && !seen.has(String(b).toLowerCase()))
+      .map(pretty).slice(0, 2);
+    const brands = synClean.slice(0, 7).concat(labelBrands);
     const rows = [
       ["Generic name", d.displayName],
       ["Brand names / synonyms", brands.length ? brands.join(" · ") : null],
