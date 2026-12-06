@@ -2373,3 +2373,32 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .confetti { display: none; }
 }
+
+/* ============ v40 · live paper search (Research & Literature) ============ */
+.research-box { margin-top: 4px; }
+.res-intro { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.6; }
+.res-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.res-input {
+  flex: 1 1 260px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.72); color: var(--text); font: inherit; font-size: 13.5px;
+}
+.res-input:focus { outline: 2px solid rgba(45,212,191,.35); border-color: var(--teal); }
+.res-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.res-chip {
+  font-size: 11.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.6); color: var(--muted); cursor: pointer; text-decoration: none;
+  transition: all .15s; font-family: inherit;
+}
+.res-chip:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+.res-out::after { content: " ↗"; }
+.paper-results { margin-top: 12px; display: grid; gap: 10px; }
+.paper-card {
+  display: block; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.55); color: inherit; text-decoration: none; transition: all .18s;
+}
+.paper-card:hover { border-color: var(--teal); transform: translateY(-1px); box-shadow: 0 10px 26px rgba(2,26,36,.12); }
+.paper-card b { display: block; font-size: 13.5px; line-height: 1.45; margin-bottom: 4px; }
+.paper-card span { display: block; font-size: 11.5px; color: var(--muted); }
+.paper-card em { display: block; margin-top: 6px; font-size: 10.5px; color: var(--teal); font-style: normal; letter-spacing: .3px; }
+.paper-note { font-size: 12px; color: var(--muted); padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; }
+.paper-note a { color: var(--teal); }

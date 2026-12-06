@@ -522,6 +522,62 @@
   }
 
   /* ---------- full report ---------- */
+  /* ================= LIVE PAPER SEARCH (PubMed E-utilities) =================
+     Bibliographic data + LINKS ONLY — every paper is read on the original
+     website (PubMed / publisher). Zero copyright exposure by design. */
+  (function wireResearch() {
+    if (typeof document === "undefined") return;
+    const esc = s => String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const runSearch = (box, q) => {
+      const out = box.querySelector(".paper-results");
+      if (!out || !q) return;
+      const term = encodeURIComponent(q);
+      out.innerHTML = '<div class="paper-note">Searching PubMed…</div>';
+      fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=6&sort=relevance&term=" + term)
+        .then(r => r.json())
+        .then(j => {
+          const ids = ((j && j.esearchresult && j.esearchresult.idlist) || []).slice(0, 6);
+          if (!ids.length) {
+            out.innerHTML = '<div class="paper-note">No papers found for “' + esc(q) + '” — try other keywords.</div>';
+            return null;
+          }
+          return fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=" + ids.join(","))
+            .then(r => r.json())
+            .then(s => {
+              out.innerHTML = ids.map(id => s && s.result && s.result[id]).filter(Boolean).map(p => {
+                const au = (p.authors || []).map(a => a.name);
+                const authors = au.slice(0, 3).join(", ") + (au.length > 3 ? " et al." : "");
+                return '<a class="paper-card" href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.uid) + '/" target="_blank" rel="noopener">' +
+                  "<b>" + esc(p.title) + "</b>" +
+                  "<span>" + esc(authors) + " · <i>" + esc(p.fulljournalname || p.source) + "</i> · " + esc(p.pubdate) + "</span>" +
+                  "<em>PMID " + esc(p.uid) + " — read the full paper at the original source ↗</em></a>";
+              }).join("");
+            });
+        })
+        .catch(() => {
+          out.innerHTML = '<div class="paper-note">Live search unavailable right now — <a href="https://pubmed.ncbi.nlm.nih.gov/?term=' + term + '" target="_blank" rel="noopener">open this exact search on PubMed ↗</a></div>';
+        });
+    };
+    document.addEventListener("click", function (e) {
+      const go = e.target.closest && e.target.closest(".res-go, .res-chip[data-q]");
+      if (go) {
+        const box = go.closest(".research-box");
+        if (!box) return;
+        const inp = box.querySelector(".res-input");
+        const q = go.classList.contains("res-go") ? (inp && inp.value.trim()) : go.getAttribute("data-q");
+        runSearch(box, q || (box.getAttribute("data-drug") || "aspirin"));
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target.classList && e.target.classList.contains("res-input")) {
+        e.preventDefault();
+        const box = e.target.closest(".research-box");
+        if (box) runSearch(box, e.target.value.trim() || (box.getAttribute("data-drug") || "aspirin"));
+      }
+    });
+  })();
+
   function renderDossier(d, loading) {
     const results = $("#results");
     const c = d.clinical;
@@ -536,7 +592,7 @@
            ["sec-pd", "4", "PD"], ["sec-uses", "5", "Uses"], ["sec-dose", "6", "Dosage"],
            ["sec-safety", "7", "Safety"], ["sec-inter", "8", "Interactions"], ["sec-pop", "9", "Special"], ["sec-pgx", "10", "Genes"],
            ["sec-targets", "11", "Targets"], ["sec-docking", "12", "Binding"], ["sec-network", "13", "Network"],
-           ["sec-sources", "14", "Sources"]].map(([id, n, label], i) =>
+           ["sec-sources", "14", "Sources"], ["sec-papers", "15", "Papers"]].map(([id, n, label], i) =>
           `<a class="sec-nav-link${i === 0 ? " active" : ""}" href="#${id}" data-sec="${id}"><b>${n}</b>${label}</a>`).join("")}
       </nav>
       <div class="report-tools"><span class="read-chip" id="readChip"></span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
@@ -708,6 +764,29 @@
         <div class="sec-head"><span class="sec-num">14</span><h2>Source Traceability</h2>
           <span class="sec-tag">every fact is traceable</span></div>
         ${sourcesPanel(d)}
+      </section>
+
+      <!-- ============ 15. RESEARCH & LITERATURE (live PubMed — links out, zero copyright) ============ -->
+      <section class="card report-section wide" id="sec-papers">
+        <div class="sec-head"><span class="sec-num">15</span><h2>Research &amp; Literature</h2>
+          <span class="sec-tag">real papers · read at the source</span></div>
+        <div class="research-box" data-drug="${d.name}">
+          <p class="res-intro">Search real research papers about <b>${d.name}</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
+          <div class="res-row">
+            <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. ${d.name} mechanism" aria-label="Search research papers">
+            <button type="button" class="btn btn-primary res-go">Find papers</button>
+          </div>
+          <div class="res-chips">
+            <button type="button" class="res-chip" data-q="${d.name} mechanism of action">Mechanism</button>
+            <button type="button" class="res-chip" data-q="${d.name} pharmacokinetics">Pharmacokinetics</button>
+            <button type="button" class="res-chip" data-q="${d.name} clinical trial">Clinical evidence</button>
+            <button type="button" class="res-chip" data-q="${d.name} adverse effects">Safety</button>
+            <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">PubMed</a>
+            <a class="res-chip res-out" href="https://europepmc.org/search?query=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">Europe PMC</a>
+            <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">Google Scholar</a>
+          </div>
+          <div class="paper-results"></div>
+        </div>
       </section>
 
       ${studyShelf()}
