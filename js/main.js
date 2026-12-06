@@ -568,7 +568,6 @@
       <!-- ============ SECTION NAV (DrugBank-style sidebar) ============ -->
       <div class="report-grid">
       <nav class="sec-nav" aria-label="Report sections">
-        <input class="sec-nav-search" type="text" placeholder="Search section headers" aria-label="Search section headers">
         ${[["sec-identity", "1", "Identity"], ["sec-chem", "2", "Structure"], ["sec-adme", "3", "PK Journey"],
            ["sec-pd", "4", "PD"], ["sec-uses", "5", "Uses"], ["sec-dose", "6", "Dosage"],
            ["sec-safety", "7", "Safety"], ["sec-inter", "8", "Interactions"], ["sec-pop", "9", "Special"], ["sec-pgx", "10", "Genes"],
