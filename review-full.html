@@ -2450,6 +2450,14 @@ body::after {
 #results .book-title { color: var(--text); }
 #results .book-author { color: #c2d0e2; }
 .try-row, .try-label { color: #cdd9ea; }
+.paper-lnk { color: #7defe2; text-decoration: none; font-style: normal; }
+.paper-lnk:hover { text-decoration: underline; }
+.paper-src {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; margin-right: 5px;
+  background: rgba(45, 212, 191, .13); border: 1px solid rgba(45, 212, 191, .35);
+  color: #7defe2; font-size: 9.5px; text-transform: uppercase; letter-spacing: .6px;
+  font-style: normal;
+}
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -2829,7 +2837,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
       <nav class="sec-nav" aria-label="Report sections">
         <a class="sec-nav-link active" href="#sec-identity" data-sec="sec-identity"><b>1</b>Identity</a><a class="sec-nav-link" href="#sec-chem" data-sec="sec-chem"><b>2</b>Structure</a><a class="sec-nav-link" href="#sec-adme" data-sec="sec-adme"><b>3</b>PK Journey</a><a class="sec-nav-link" href="#sec-pd" data-sec="sec-pd"><b>4</b>PD</a><a class="sec-nav-link" href="#sec-uses" data-sec="sec-uses"><b>5</b>Uses</a><a class="sec-nav-link" href="#sec-dose" data-sec="sec-dose"><b>6</b>Dosage</a><a class="sec-nav-link" href="#sec-safety" data-sec="sec-safety"><b>7</b>Safety</a><a class="sec-nav-link" href="#sec-inter" data-sec="sec-inter"><b>8</b>Interactions</a><a class="sec-nav-link" href="#sec-pop" data-sec="sec-pop"><b>9</b>Special</a><a class="sec-nav-link" href="#sec-pgx" data-sec="sec-pgx"><b>10</b>Genes</a><a class="sec-nav-link" href="#sec-targets" data-sec="sec-targets"><b>11</b>Targets</a><a class="sec-nav-link" href="#sec-docking" data-sec="sec-docking"><b>12</b>Binding</a><a class="sec-nav-link" href="#sec-network" data-sec="sec-network"><b>13</b>Network</a><a class="sec-nav-link" href="#sec-sources" data-sec="sec-sources"><b>14</b>Sources</a><a class="sec-nav-link" href="#sec-papers" data-sec="sec-papers"><b>15</b>Papers</a><a class="sec-nav-link" href="#sec-quiz" data-sec="sec-quiz"><b>16</b>Self-test</a>
       </nav>
-      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 19 min read · 17 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
+      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 20 min read · 17 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
       <section class="card report-section" id="sec-identity">
@@ -3128,7 +3136,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 220.69767500300006)">
+    <g id="admeParticle" opacity="1" transform="translate(170 225.92785176799987)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3705,7 +3713,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <div class="sec-head"><span class="sec-num">15</span><h2>Research &amp; Literature</h2>
           <span class="sec-tag">real papers · read at the source</span></div>
         <div class="research-box" data-drug="Aspirin">
-          <p class="res-intro">Search real research papers about <b>Aspirin</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
+          <p class="res-intro">Search real research papers about <b>Aspirin</b> across <b>PubMed + CrossRef (all journals — Elsevier, Springer, Wiley, Nature…)</b> — titles and authors appear here; every result <b>links to the original paper</b> (PubMed or the journal's own website). Type a doubt or keyword and jump straight to the literature.</p>
           <div class="res-row">
             <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. Aspirin mechanism" aria-label="Search research papers">
             <button type="button" class="btn btn-primary res-go">Find papers</button>
@@ -3743,8 +3751,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. Which structure is linked to Aspirin's main target?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="2">3RZE</button><button type="button" class="quiz-opt" data-k="3">7W47</button><button type="button" class="quiz-opt" data-k="0">7JPX</button><button type="button" class="quiz-opt" data-k="1">1PTH</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. What is elimination half-life?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="0">The time for the plasma concentration to fall by half</button><button type="button" class="quiz-opt" data-k="1">The time for the tablet to dissolve</button><button type="button" class="quiz-opt" data-k="2">Half of the dose being absorbed</button><button type="button" class="quiz-opt" data-k="3">The duration of the drug's effect</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
@@ -9269,32 +9277,84 @@ window.MOLECULAR = (function () {
       const out = box.querySelector(".paper-results");
       if (!out || !q) return;
       const term = encodeURIComponent(q);
-      out.innerHTML = '<div class="paper-note">Searching PubMed…</div>';
-      fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=6&sort=relevance&term=" + term)
+      out.innerHTML = '<div class="paper-note">Searching PubMed + CrossRef (all journals)…</div>';
+      const escA = s => esc(s);
+      const pm = fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=6&sort=relevance&term=" + term)
         .then(r => r.json())
         .then(j => {
           const ids = ((j && j.esearchresult && j.esearchresult.idlist) || []).slice(0, 6);
-          if (!ids.length) {
-            out.innerHTML = '<div class="paper-note">No papers found for “' + esc(q) + '” — try other keywords.</div>';
-            return null;
-          }
+          if (!ids.length) return [];
           return fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=" + ids.join(","))
             .then(r => r.json())
-            .then(s => {
-              out.innerHTML = ids.map(id => s && s.result && s.result[id]).filter(Boolean).map(p => {
-                const au = (p.authors || []).map(a => a.name);
-                const authors = au.slice(0, 3).join(", ") + (au.length > 3 ? " et al." : "");
-                return '<a class="paper-card" href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.uid) + '/" target="_blank" rel="noopener">' +
-                  "<b>" + esc(p.title) + "</b>" +
-                  "<span>" + esc(authors) + " · <i>" + esc(p.fulljournalname || p.source) + "</i> · " + esc(p.pubdate) + "</span>" +
-                  "<em>PMID " + esc(p.uid) + " — read the full paper at the original source ↗</em></a>";
-              }).join("");
-            });
+            .then(s => ids.map(id => s && s.result && s.result[id]).filter(Boolean).map(p => {
+              const au = (p.authors || []).map(a => a.name);
+              const dois = (p.articleids || []).filter(a => a.idtype === "doi");
+              return {
+                title: p.title,
+                authors: au.slice(0, 3).join(", ") + (au.length > 3 ? " et al." : ""),
+                journal: p.fulljournalname || p.source || "—",
+                date: p.pubdate || "",
+                pmid: p.uid,
+                doi: dois.length ? dois[0].value : "",
+                publisher: "",
+                type: "",
+                src: "PubMed",
+              };
+            }));
         })
-        .catch(() => {
-          out.innerHTML = '<div class="paper-note">Live search unavailable right now — <a href="https://pubmed.ncbi.nlm.nih.gov/?term=' + term + '" target="_blank" rel="noopener">open this exact search on PubMed ↗</a></div>';
+        .catch(() => []);
+      const cr = fetch("https://api.crossref.org/works?query.bibliographic=" + term +
+          "&rows=6&select=DOI,title,author,container-title,published-print,published-online,publisher,type")
+        .then(r => r.json())
+        .then(j => ((j && j.message && j.message.items) || []).map(it => {
+          const dp = ((it["published-print"] || it["published-online"] || {})["date-parts"] || [[]])[0] || [];
+          const au = (it.author || []).map(a => (a.family || "") + (a.given ? " " + a.given.slice(0, 1) + "." : "")).filter(Boolean);
+          return {
+            title: (it.title || [""])[0],
+            authors: au.slice(0, 3).join(", ") + (au.length > 3 ? " et al." : ""),
+            journal: (it["container-title"] || [""])[0] || it.publisher || "—",
+            date: dp.length ? String(dp[0]) : "",
+            pmid: "",
+            doi: it.DOI || "",
+            publisher: it.publisher || "",
+            type: (it.type || "").replace(/-/g, " "),
+            src: "Crossref",
+          };
+        }))
+        .catch(() => []);
+      Promise.all([pm, cr]).then(([P, C]) => {
+        const seen = {};
+        const merged = P.concat(C).filter(it => {
+          const k = ((it.doi || "") + "|" + (it.pmid || "") + "|" + (it.title || "")).toLowerCase();
+          if (!it.title || seen[k]) return false;
+          seen[k] = 1;
+          return true;
         });
+        const a = merged.filter(x => x.src === "PubMed");
+        const b = merged.filter(x => x.src !== "PubMed");
+        const rows = [];
+        while (a.length || b.length) { if (a.length) rows.push(a.shift()); if (b.length) rows.push(b.shift()); }
+        if (!rows.length) {
+          out.innerHTML = '<div class="paper-note">No papers found for “' + esc(q) + '” — try other keywords.</div>';
+          return;
+        }
+        out.innerHTML = rows.slice(0, 10).map(p => {
+          const links = [];
+          if (p.pmid) links.push('<a class="paper-lnk" href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.pmid) + '/" target="_blank" rel="noopener">PubMed ↗</a>');
+          if (p.doi) links.push('<a class="paper-lnk" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">' +
+            (p.publisher ? esc(p.publisher) : "Original journal") + ' ↗</a>');
+          return '<div class="paper-card">' +
+            "<b>" + esc(p.title) + "</b>" +
+            "<span>" + esc(p.authors) + " · <i>" + esc(p.journal) + "</i> · " + esc(p.date) + "</span>" +
+            '<em><span class="paper-src">' + esc(p.src) + "</span>" +
+            (p.type ? '<span class="paper-src">' + esc(p.type) + "</span>" : "") +
+            " " + links.join(" · ") + "</em></div>";
+        }).join("");
+      }).catch(() => {
+        out.innerHTML = '<div class="paper-note">Live search unavailable right now — <a href="https://pubmed.ncbi.nlm.nih.gov/?term=' + term + '" target="_blank" rel="noopener">open this search on PubMed ↗</a></div>';
+      });
     };
+
     document.addEventListener("click", function (e) {
       const go = e.target.closest && e.target.closest(".res-go, .res-chip[data-q]");
       if (go) {
@@ -9507,7 +9567,7 @@ window.MOLECULAR = (function () {
         <div class="sec-head"><span class="sec-num">15</span><h2>Research &amp; Literature</h2>
           <span class="sec-tag">real papers · read at the source</span></div>
         <div class="research-box" data-drug="${d.displayName || d.name}">
-          <p class="res-intro">Search real research papers about <b>${d.displayName || d.name}</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
+          <p class="res-intro">Search real research papers about <b>${d.displayName || d.name}</b> across <b>PubMed + CrossRef (all journals — Elsevier, Springer, Wiley, Nature…)</b> — titles and authors appear here; every result <b>links to the original paper</b> (PubMed or the journal's own website). Type a doubt or keyword and jump straight to the literature.</p>
           <div class="res-row">
             <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. ${d.displayName || d.name} mechanism" aria-label="Search research papers">
             <button type="button" class="btn btn-primary res-go">Find papers</button>

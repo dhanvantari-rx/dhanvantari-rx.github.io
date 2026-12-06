@@ -460,32 +460,84 @@
       const out = box.querySelector(".paper-results");
       if (!out || !q) return;
       const term = encodeURIComponent(q);
-      out.innerHTML = '<div class="paper-note">Searching PubMed…</div>';
-      fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=6&sort=relevance&term=" + term)
+      out.innerHTML = '<div class="paper-note">Searching PubMed + CrossRef (all journals)…</div>';
+      const escA = s => esc(s);
+      const pm = fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=6&sort=relevance&term=" + term)
         .then(r => r.json())
         .then(j => {
           const ids = ((j && j.esearchresult && j.esearchresult.idlist) || []).slice(0, 6);
-          if (!ids.length) {
-            out.innerHTML = '<div class="paper-note">No papers found for “' + esc(q) + '” — try other keywords.</div>';
-            return null;
-          }
+          if (!ids.length) return [];
           return fetch("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=" + ids.join(","))
             .then(r => r.json())
-            .then(s => {
-              out.innerHTML = ids.map(id => s && s.result && s.result[id]).filter(Boolean).map(p => {
-                const au = (p.authors || []).map(a => a.name);
-                const authors = au.slice(0, 3).join(", ") + (au.length > 3 ? " et al." : "");
-                return '<a class="paper-card" href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.uid) + '/" target="_blank" rel="noopener">' +
-                  "<b>" + esc(p.title) + "</b>" +
-                  "<span>" + esc(authors) + " · <i>" + esc(p.fulljournalname || p.source) + "</i> · " + esc(p.pubdate) + "</span>" +
-                  "<em>PMID " + esc(p.uid) + " — read the full paper at the original source ↗</em></a>";
-              }).join("");
-            });
+            .then(s => ids.map(id => s && s.result && s.result[id]).filter(Boolean).map(p => {
+              const au = (p.authors || []).map(a => a.name);
+              const dois = (p.articleids || []).filter(a => a.idtype === "doi");
+              return {
+                title: p.title,
+                authors: au.slice(0, 3).join(", ") + (au.length > 3 ? " et al." : ""),
+                journal: p.fulljournalname || p.source || "—",
+                date: p.pubdate || "",
+                pmid: p.uid,
+                doi: dois.length ? dois[0].value : "",
+                publisher: "",
+                type: "",
+                src: "PubMed",
+              };
+            }));
         })
-        .catch(() => {
-          out.innerHTML = '<div class="paper-note">Live search unavailable right now — <a href="https://pubmed.ncbi.nlm.nih.gov/?term=' + term + '" target="_blank" rel="noopener">open this exact search on PubMed ↗</a></div>';
+        .catch(() => []);
+      const cr = fetch("https://api.crossref.org/works?query.bibliographic=" + term +
+          "&rows=6&select=DOI,title,author,container-title,published-print,published-online,publisher,type")
+        .then(r => r.json())
+        .then(j => ((j && j.message && j.message.items) || []).map(it => {
+          const dp = ((it["published-print"] || it["published-online"] || {})["date-parts"] || [[]])[0] || [];
+          const au = (it.author || []).map(a => (a.family || "") + (a.given ? " " + a.given.slice(0, 1) + "." : "")).filter(Boolean);
+          return {
+            title: (it.title || [""])[0],
+            authors: au.slice(0, 3).join(", ") + (au.length > 3 ? " et al." : ""),
+            journal: (it["container-title"] || [""])[0] || it.publisher || "—",
+            date: dp.length ? String(dp[0]) : "",
+            pmid: "",
+            doi: it.DOI || "",
+            publisher: it.publisher || "",
+            type: (it.type || "").replace(/-/g, " "),
+            src: "Crossref",
+          };
+        }))
+        .catch(() => []);
+      Promise.all([pm, cr]).then(([P, C]) => {
+        const seen = {};
+        const merged = P.concat(C).filter(it => {
+          const k = ((it.doi || "") + "|" + (it.pmid || "") + "|" + (it.title || "")).toLowerCase();
+          if (!it.title || seen[k]) return false;
+          seen[k] = 1;
+          return true;
         });
+        const a = merged.filter(x => x.src === "PubMed");
+        const b = merged.filter(x => x.src !== "PubMed");
+        const rows = [];
+        while (a.length || b.length) { if (a.length) rows.push(a.shift()); if (b.length) rows.push(b.shift()); }
+        if (!rows.length) {
+          out.innerHTML = '<div class="paper-note">No papers found for “' + esc(q) + '” — try other keywords.</div>';
+          return;
+        }
+        out.innerHTML = rows.slice(0, 10).map(p => {
+          const links = [];
+          if (p.pmid) links.push('<a class="paper-lnk" href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.pmid) + '/" target="_blank" rel="noopener">PubMed ↗</a>');
+          if (p.doi) links.push('<a class="paper-lnk" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener">' +
+            (p.publisher ? esc(p.publisher) : "Original journal") + ' ↗</a>');
+          return '<div class="paper-card">' +
+            "<b>" + esc(p.title) + "</b>" +
+            "<span>" + esc(p.authors) + " · <i>" + esc(p.journal) + "</i> · " + esc(p.date) + "</span>" +
+            '<em><span class="paper-src">' + esc(p.src) + "</span>" +
+            (p.type ? '<span class="paper-src">' + esc(p.type) + "</span>" : "") +
+            " " + links.join(" · ") + "</em></div>";
+        }).join("");
+      }).catch(() => {
+        out.innerHTML = '<div class="paper-note">Live search unavailable right now — <a href="https://pubmed.ncbi.nlm.nih.gov/?term=' + term + '" target="_blank" rel="noopener">open this search on PubMed ↗</a></div>';
+      });
     };
+
     document.addEventListener("click", function (e) {
       const go = e.target.closest && e.target.closest(".res-go, .res-chip[data-q]");
       if (go) {
@@ -698,7 +750,7 @@
         <div class="sec-head"><span class="sec-num">15</span><h2>Research &amp; Literature</h2>
           <span class="sec-tag">real papers · read at the source</span></div>
         <div class="research-box" data-drug="${d.displayName || d.name}">
-          <p class="res-intro">Search real research papers about <b>${d.displayName || d.name}</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
+          <p class="res-intro">Search real research papers about <b>${d.displayName || d.name}</b> across <b>PubMed + CrossRef (all journals — Elsevier, Springer, Wiley, Nature…)</b> — titles and authors appear here; every result <b>links to the original paper</b> (PubMed or the journal's own website). Type a doubt or keyword and jump straight to the literature.</p>
           <div class="res-row">
             <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. ${d.displayName || d.name} mechanism" aria-label="Search research papers">
             <button type="button" class="btn btn-primary res-go">Find papers</button>
