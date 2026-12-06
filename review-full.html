@@ -2458,6 +2458,15 @@ body::after {
   color: #7defe2; font-size: 9.5px; text-transform: uppercase; letter-spacing: .6px;
   font-style: normal;
 }
+
+/* ============ v47 · section nav contained in the report card (DrugBank model) ============ */
+.sec-nav {
+  background: linear-gradient(180deg, rgba(19, 28, 49, .93), rgba(15, 23, 42, .95));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px 12px;
+}
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -2837,7 +2846,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
       <nav class="sec-nav" aria-label="Report sections">
         <a class="sec-nav-link active" href="#sec-identity" data-sec="sec-identity"><b>1</b>Identity</a><a class="sec-nav-link" href="#sec-chem" data-sec="sec-chem"><b>2</b>Structure</a><a class="sec-nav-link" href="#sec-adme" data-sec="sec-adme"><b>3</b>PK Journey</a><a class="sec-nav-link" href="#sec-pd" data-sec="sec-pd"><b>4</b>PD</a><a class="sec-nav-link" href="#sec-uses" data-sec="sec-uses"><b>5</b>Uses</a><a class="sec-nav-link" href="#sec-dose" data-sec="sec-dose"><b>6</b>Dosage</a><a class="sec-nav-link" href="#sec-safety" data-sec="sec-safety"><b>7</b>Safety</a><a class="sec-nav-link" href="#sec-inter" data-sec="sec-inter"><b>8</b>Interactions</a><a class="sec-nav-link" href="#sec-pop" data-sec="sec-pop"><b>9</b>Special</a><a class="sec-nav-link" href="#sec-pgx" data-sec="sec-pgx"><b>10</b>Genes</a><a class="sec-nav-link" href="#sec-targets" data-sec="sec-targets"><b>11</b>Targets</a><a class="sec-nav-link" href="#sec-docking" data-sec="sec-docking"><b>12</b>Binding</a><a class="sec-nav-link" href="#sec-network" data-sec="sec-network"><b>13</b>Network</a><a class="sec-nav-link" href="#sec-sources" data-sec="sec-sources"><b>14</b>Sources</a><a class="sec-nav-link" href="#sec-papers" data-sec="sec-papers"><b>15</b>Papers</a><a class="sec-nav-link" href="#sec-quiz" data-sec="sec-quiz"><b>16</b>Self-test</a>
       </nav>
-      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 20 min read · 17 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
+      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 19 min read · 17 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
       <section class="card report-section" id="sec-identity">
@@ -3136,7 +3145,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 225.92785176799987)">
+    <g id="admeParticle" opacity="1" transform="translate(170 226.33442955500024)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3751,8 +3760,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. What is elimination half-life?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="0">The time for the plasma concentration to fall by half</button><button type="button" class="quiz-opt" data-k="1">The time for the tablet to dissolve</button><button type="button" class="quiz-opt" data-k="2">Half of the dose being absorbed</button><button type="button" class="quiz-opt" data-k="3">The duration of the drug's effect</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. Which ATC class does Aspirin belong to?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="0">C10AA01</button><button type="button" class="quiz-opt" data-k="2">B01AC06, N02BA01, N02BA51, A01AD05, N02BA71</button><button type="button" class="quiz-opt" data-k="3">M01AB05, M01AB15, S01BC03, D11AX18</button><button type="button" class="quiz-opt" data-k="1">C10AA05</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
