@@ -565,8 +565,10 @@
 
     results.innerHTML = `
       ${loading ? `<div class="load-badge"><span class="load-spin"></span>Filling in live details — the report below is already readable</div>` : ""}
-      <!-- ============ SECTION NAV (DrugBank-style jump rail) ============ -->
+      <!-- ============ SECTION NAV (DrugBank-style sidebar) ============ -->
+      <div class="report-grid">
       <nav class="sec-nav" aria-label="Report sections">
+        <input class="sec-nav-search" type="text" placeholder="Search section headers" aria-label="Search section headers">
         ${[["sec-identity", "1", "Identity"], ["sec-chem", "2", "Structure"], ["sec-adme", "3", "PK Journey"],
            ["sec-pd", "4", "PD"], ["sec-uses", "5", "Uses"], ["sec-dose", "6", "Dosage"],
            ["sec-safety", "7", "Safety"], ["sec-inter", "8", "Interactions"], ["sec-pop", "9", "Special"], ["sec-pgx", "10", "Genes"],
@@ -886,6 +888,13 @@
     }
     const nav = results.querySelector(".sec-nav");
     if (!nav) return;
+    const secSearch = nav.querySelector(".sec-nav-search");
+    if (secSearch) secSearch.addEventListener("input", () => {
+      const q = secSearch.value.toLowerCase().trim();
+      nav.querySelectorAll(".sec-nav-link").forEach(l => {
+        l.style.display = !q || l.textContent.toLowerCase().indexOf(q) > -1 ? "" : "none";
+      });
+    });
     nav.addEventListener("click", (e) => {
       const a = e.target.closest("a[data-sec]");
       if (!a) return;
