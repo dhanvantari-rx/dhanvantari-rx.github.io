@@ -2422,3 +2422,28 @@ body::after {
   background: transparent; border-style: dashed; color: var(--teal); font-weight: 700;
 }
 .res-label:hover { transform: none; color: var(--teal); }
+
+/* ============ v45 · readability sweep — every text surface reads over the art ============ */
+#results .explore-more {
+  background: rgba(15, 23, 42, .92);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.explore-hint { color: #cdd9ea; }
+#results .disclaimer {
+  background: rgba(15, 23, 42, .93);
+  color: #cdd9ea;
+}
+.paper-card {
+  background: rgba(17, 26, 45, .93);
+  border-color: rgba(255, 255, 255, .15);
+}
+.paper-card b { color: var(--text); }
+.paper-card span { color: #c2d0e2; }
+.paper-card em { color: #7defe2; }
+.paper-note { background: rgba(17, 26, 45, .88); color: #cdd9ea; }
+.quiz-why { color: #c2d0e2; }
+#results .book-card { background: rgba(17, 26, 45, .92); border-color: rgba(255, 255, 255, .14); }
+#results .book-title { color: var(--text); }
+#results .book-author { color: #c2d0e2; }
+.try-row, .try-label { color: #cdd9ea; }
