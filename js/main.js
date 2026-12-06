@@ -587,8 +587,6 @@
         <div class="db-overview">
           <div class="db-ov-main">
             ${glanceStrip(d)}
-            ${identityGrid(d)}
-            ${classPanel(d)}
           </div>
           <aside class="db-ov-side">
             <figure class="db-struct">
@@ -605,6 +603,8 @@
             </div>
           </aside>
         </div>
+        ${identityGrid(d)}
+        ${classPanel(d)}
       </section>
 
       <!-- ============ MEMORY LAB (recall-first study layer) ============ -->
