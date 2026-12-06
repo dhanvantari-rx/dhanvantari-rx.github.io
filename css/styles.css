@@ -2519,3 +2519,31 @@ body::after {
 .report-main {
   min-width: 0; max-width: 100%; box-sizing: border-box;
 }
+
+/* ============ v50 · DrugBank-style identity overview (title | facts rows | structure side) ============ */
+.db-title-row { margin: 0 0 14px; }
+.db-drug-title {
+  margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.015em;
+  background: linear-gradient(120deg, var(--teal), var(--violet));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.db-overview {
+  display: grid; grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 20px; align-items: start;
+}
+.db-ov-main { min-width: 0; display: grid; gap: 14px; }
+.db-ov-side { min-width: 0; display: grid; gap: 12px; }
+.db-struct {
+  margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(255, 255, 255, .06);
+}
+.db-struct img { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
+.db-struct figcaption { margin-top: 8px; font-size: 10.5px; color: var(--muted); text-align: center; }
+.db-resolves { display: flex; flex-wrap: wrap; gap: 6px; }
+.db-res-label {
+  flex: 1 1 100%; font-size: 10px; letter-spacing: .8px; text-transform: uppercase;
+  color: var(--teal); font-weight: 700;
+}
+@media (max-width: 920px) {
+  .db-overview { grid-template-columns: 1fr; }
+}
