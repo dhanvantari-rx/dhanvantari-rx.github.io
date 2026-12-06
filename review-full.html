@@ -2650,6 +2650,10 @@ body::after {
 #sec-identity .db-overview, #sec-identity .db-ov-main, #sec-identity .db-ov-side { display: block; }
 #sec-identity .glance { margin: 2px 0 18px; }
 #sec-identity .db-drug-title { margin-bottom: 10px; }
+
+/* ============ v61 · network sources: clear tool-name links (name + descriptor) ============ */
+.src-link-grid a b { margin-right: 8px; }
+.src-link-grid a span { opacity: .85; }
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -3031,7 +3035,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <a class="sec-nav-link active" href="#sec-identity" data-sec="sec-identity"><b>1</b>Identity</a><a class="sec-nav-link" href="#sec-chem" data-sec="sec-chem"><b>2</b>Structure</a><a class="sec-nav-link" href="#sec-adme" data-sec="sec-adme"><b>3</b>PK Journey</a><a class="sec-nav-link" href="#sec-pd" data-sec="sec-pd"><b>4</b>PD</a><a class="sec-nav-link" href="#sec-uses" data-sec="sec-uses"><b>5</b>Uses</a><a class="sec-nav-link" href="#sec-dose" data-sec="sec-dose"><b>6</b>Dosage</a><a class="sec-nav-link" href="#sec-safety" data-sec="sec-safety"><b>7</b>Safety</a><a class="sec-nav-link" href="#sec-inter" data-sec="sec-inter"><b>8</b>Interactions</a><a class="sec-nav-link" href="#sec-pop" data-sec="sec-pop"><b>9</b>Special</a><a class="sec-nav-link" href="#sec-pgx" data-sec="sec-pgx"><b>10</b>Genes</a><a class="sec-nav-link" href="#sec-targets" data-sec="sec-targets"><b>11</b>Targets</a><a class="sec-nav-link" href="#sec-docking" data-sec="sec-docking"><b>12</b>Binding</a><a class="sec-nav-link" href="#sec-network" data-sec="sec-network"><b>13</b>Network</a><a class="sec-nav-link" href="#sec-sources" data-sec="sec-sources"><b>14</b>Sources</a><a class="sec-nav-link" href="#sec-papers" data-sec="sec-papers"><b>15</b>Papers</a><a class="sec-nav-link" href="#sec-quiz" data-sec="sec-quiz"><b>16</b>Test Yourself</a><a class="sec-nav-link" href="#sec-shelf" data-sec="sec-shelf"><b>17</b>Study Shelf</a>
       </nav>
       <div class="report-main">
-      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 19 min read · 17 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
+      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 20 min read · 17 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
       <section class="card report-section" id="sec-identity">
@@ -3333,7 +3337,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 209.04183859099996)">
+    <g id="admeParticle" opacity="1" transform="translate(170 219.71588424800004)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3842,9 +3846,10 @@ the ADME movie run in the <b>live preview panel</b>.</div>
       <div class="net-path-list"><div class="res-chip-h">Reactome pathways containing the targets:</div>
         <a class="net-path" href="https://reactome.org/content/detail/R-HSA-140180" target="_blank" rel="noopener">COX reactions ↗</a><a class="net-path" href="https://reactome.org/content/detail/R-HSA-2162123" target="_blank" rel="noopener">Synthesis of Prostaglandins (PG) and Thromboxanes (TX) ↗</a><a class="net-path" href="https://reactome.org/content/detail/R-HSA-2142770" target="_blank" rel="noopener">Synthesis of 15-eicosatetraenoic acid derivatives ↗</a><a class="net-path" href="https://reactome.org/content/detail/R-HSA-6783783" target="_blank" rel="noopener">Interleukin-10 signaling ↗</a><a class="net-path" href="https://reactome.org/content/detail/R-HSA-6785807" target="_blank" rel="noopener">Interleukin-4 and Interleukin-13 signaling ↗</a><a class="net-path" href="https://reactome.org/content/detail/R-HSA-9018677" target="_blank" rel="noopener">Biosynthesis of DHA-derived SPMs ↗</a></div>
       <div class="src-link-grid">
-        <a href="https://string-db.org/network/PTGS1" target="_blank" rel="noopener"><b>STRING</b><span>protein interaction network ↗</span></a>
+        <a href="https://string-db.org/network/PTGS1" target="_blank" rel="noopener"><b>STRING</b><span>protein–protein interactions ↗</span></a>
         <a href="https://reactome.org/ContentService/search/query?query=PTGS1" target="_blank" rel="noopener"><b>Reactome</b><span>pathway database ↗</span></a>
-        <a href="https://www.google.com/search?q=Aspirin%20network%20pharmacology" target="_blank" rel="noopener"><b>Network studies</b><span>published analyses of Aspirin ↗</span></a>
+        <a href="https://www.ebi.ac.uk/chembl" target="_blank" rel="noopener"><b>ChEMBL</b><span>drug–target data ↗</span></a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Aspirin%20network%20pharmacology" target="_blank" rel="noopener"><b>PubMed</b><span>network studies of Aspirin ↗</span></a>
       </div>
       <div class="cls-src">Network data: <a href="https://string-db.org" target="_blank" rel="noopener">STRING</a> (protein–protein
         interactions) · <a href="https://reactome.org" target="_blank" rel="noopener">Reactome</a> (pathways) ·
@@ -3948,8 +3953,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. Which enzyme pathway mainly handles Aspirin's metabolism?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="1">CYP2C19 (main) &amp; CYP3A4</button><button type="button" class="quiz-opt" data-k="3">Tissue esterases; salicylate via CYP2C9 at high doses</button><button type="button" class="quiz-opt" data-k="0">Partly hydrolyzed to penicilloic acid; largely renally excreted</button><button type="button" class="quiz-opt" data-k="2">CYP3A4</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. What is Aspirin's main action?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="0">Blocks gastric H⁺/K⁺-ATPase proton pumps → acid secretion falls</button><button type="button" class="quiz-opt" data-k="1">Irreversibly blocks COX-1 &amp; COX-2 → less prostaglandin &amp; thromboxane A₂</button><button type="button" class="quiz-opt" data-k="3">Blocks H₁ histamine receptors → allergic symptoms ease</button><button type="button" class="quiz-opt" data-k="2">Blocks L-type calcium channels → arteriolar smooth muscle relaxes</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
@@ -8998,9 +9003,10 @@ window.MOLECULAR = (function () {
       ${paths.length ? `<div class="net-path-list"><div class="res-chip-h">Reactome pathways containing the targets:</div>
         ${paths.map(p => `<a class="net-path" href="https://reactome.org/content/detail/${esc(p.id)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a>`).join("")}</div>` : ""}
       <div class="src-link-grid">
-        <a href="https://string-db.org/network/${encodeURIComponent(tNodes[0] || drug)}" target="_blank" rel="noopener"><b>STRING</b><span>protein interaction network ↗</span></a>
+        <a href="https://string-db.org/network/${encodeURIComponent(tNodes[0] || drug)}" target="_blank" rel="noopener"><b>STRING</b><span>protein–protein interactions ↗</span></a>
         <a href="https://reactome.org/ContentService/search/query?query=${encodeURIComponent(tNodes[0] || drug)}" target="_blank" rel="noopener"><b>Reactome</b><span>pathway database ↗</span></a>
-        <a href="${q(drug, "network pharmacology")}" target="_blank" rel="noopener"><b>Network studies</b><span>published analyses of ${esc(drug)} ↗</span></a>
+        <a href="https://www.ebi.ac.uk/chembl" target="_blank" rel="noopener"><b>ChEMBL</b><span>drug–target data ↗</span></a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent((drug || "") + " network pharmacology")}" target="_blank" rel="noopener"><b>PubMed</b><span>network studies of ${esc(drug)} ↗</span></a>
       </div>
       <div class="cls-src">Network data: <a href="https://string-db.org" target="_blank" rel="noopener">STRING</a> (protein–protein
         interactions) · <a href="https://reactome.org" target="_blank" rel="noopener">Reactome</a> (pathways) ·

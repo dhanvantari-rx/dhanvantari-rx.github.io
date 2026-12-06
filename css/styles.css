@@ -2647,3 +2647,7 @@ body::after {
 #sec-identity .db-overview, #sec-identity .db-ov-main, #sec-identity .db-ov-side { display: block; }
 #sec-identity .glance { margin: 2px 0 18px; }
 #sec-identity .db-drug-title { margin-bottom: 10px; }
+
+/* ============ v61 · network sources: clear tool-name links (name + descriptor) ============ */
+.src-link-grid a b { margin-right: 8px; }
+.src-link-grid a span { opacity: .85; }
