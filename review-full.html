@@ -2890,7 +2890,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <input class="sec-nav-search" type="text" placeholder="Search section headers" aria-label="Search section headers">
         <a class="sec-nav-link active" href="#sec-identity" data-sec="sec-identity"><b>1</b>Identity</a><a class="sec-nav-link" href="#sec-chem" data-sec="sec-chem"><b>2</b>Structure</a><a class="sec-nav-link" href="#sec-adme" data-sec="sec-adme"><b>3</b>PK Journey</a><a class="sec-nav-link" href="#sec-pd" data-sec="sec-pd"><b>4</b>PD</a><a class="sec-nav-link" href="#sec-uses" data-sec="sec-uses"><b>5</b>Uses</a><a class="sec-nav-link" href="#sec-dose" data-sec="sec-dose"><b>6</b>Dosage</a><a class="sec-nav-link" href="#sec-safety" data-sec="sec-safety"><b>7</b>Safety</a><a class="sec-nav-link" href="#sec-inter" data-sec="sec-inter"><b>8</b>Interactions</a><a class="sec-nav-link" href="#sec-pop" data-sec="sec-pop"><b>9</b>Special</a><a class="sec-nav-link" href="#sec-pgx" data-sec="sec-pgx"><b>10</b>Genes</a><a class="sec-nav-link" href="#sec-targets" data-sec="sec-targets"><b>11</b>Targets</a><a class="sec-nav-link" href="#sec-docking" data-sec="sec-docking"><b>12</b>Binding</a><a class="sec-nav-link" href="#sec-network" data-sec="sec-network"><b>13</b>Network</a><a class="sec-nav-link" href="#sec-sources" data-sec="sec-sources"><b>14</b>Sources</a><a class="sec-nav-link" href="#sec-papers" data-sec="sec-papers"><b>15</b>Papers</a><a class="sec-nav-link" href="#sec-quiz" data-sec="sec-quiz"><b>16</b>Self-test</a>
       </nav>
-      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 19 min read · 17 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
+      <div class="report-main">
+      <div class="report-tools"><span class="read-chip" id="readChip">📖 ≈ 20 min read · 17 sections</span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
       <section class="card report-section" id="sec-identity">
@@ -3189,7 +3190,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 223.47737347399996)">
+    <g id="admeParticle" opacity="1" transform="translate(170 224.5112978929998)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3804,8 +3805,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. Which drug class does Aspirin belong to?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">Thienopyridine antiplatelets</button><button type="button" class="quiz-opt" data-k="0">Statins (HMGCR inhibitors)</button><button type="button" class="quiz-opt" data-k="2">Salicylates</button><button type="button" class="quiz-opt" data-k="1">Dihydropyridine calcium-channel blockers</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. What is a prodrug?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="2">A drug given before surgery</button><button type="button" class="quiz-opt" data-k="1">A drug with a longer shelf life</button><button type="button" class="quiz-opt" data-k="3">A drug that never enters the blood</button><button type="button" class="quiz-opt" data-k="0">A drug the body converts into its active form</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
@@ -3897,7 +3898,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         ⚕ <strong>Educational &amp; research reference only — not medical advice.</strong>
         Data is aggregated live from public sources (PubChem, OpenFDA, ChEMBL). Always verify against
         official prescribing information before clinical use.
-      </p></div></main>
+      </p></div></div></main>
 
   <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑ <span id="toTopPct">0%</span></button>
 
@@ -9446,6 +9447,7 @@ window.MOLECULAR = (function () {
            ["sec-sources", "14", "Sources"], ["sec-papers", "15", "Papers"], ["sec-quiz", "16", "Self-test"]].map(([id, n, label], i) =>
           `<a class="sec-nav-link${i === 0 ? " active" : ""}" href="#${id}" data-sec="${id}"><b>${n}</b>${label}</a>`).join("")}
       </nav>
+      <div class="report-main">
       <div class="report-tools"><span class="read-chip" id="readChip"></span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
@@ -9673,7 +9675,7 @@ window.MOLECULAR = (function () {
         ⚕ <strong>Educational &amp; research reference only — not medical advice.</strong>
         Data is aggregated live from public sources (PubChem, OpenFDA, ChEMBL). Always verify against
         official prescribing information before clinical use.
-      </p>`;
+      </p></div></div>`;
 
     // mount the animated visuals
     VISUALS.renderAdme($("#admeMount"), d);
