@@ -2567,6 +2567,31 @@ body::after {
   width: 18px; height: 18px; font-size: 9.5px;
 }
 .sec-nav-search { margin: 2px 2px 8px; padding: 8px 12px; }
+
+/* ============ v54 · DrugBank-tight identity: uniform chips + label→value rows ============ */
+.glance { gap: 6px; margin: 2px 0 14px; }
+.glance-chip {
+  padding: 6px 11px; border-radius: 999px; font-size: 11px;
+  display: inline-flex; align-items: center; gap: 6px; line-height: 1.35;
+}
+#sec-identity .id-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 26px; border-top: 1px solid var(--line);
+}
+#sec-identity .id-cell {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: 10px 4px; border-bottom: 1px solid var(--line);
+  border-radius: 0; background: none; box-shadow: none;
+}
+#sec-identity .id-cell span {
+  color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+  white-space: nowrap;
+}
+#sec-identity .id-cell strong {
+  font-size: 13px; text-align: right; font-weight: 600;
+}
+#sec-identity .id-cell strong i { font-style: normal; opacity: .85; }
+.report-tools { margin: 2px 0 12px; }
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -3268,7 +3293,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 222.97112842700002)">
+    <g id="admeParticle" opacity="1" transform="translate(170 219.8947621999999)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3883,8 +3908,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. What is Aspirin's main action?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="2">Irreversibly blocks COX-1 &amp; COX-2 → less prostaglandin &amp; thromboxane A₂</button><button type="button" class="quiz-opt" data-k="1">Reversibly blocks COX-1 &amp; COX-2 → analgesic, antipyretic, anti-inflammatory</button><button type="button" class="quiz-opt" data-k="3">Binds the bacterial 50S ribosomal subunit (23S rRNA) → protein synthesis stops</button><button type="button" class="quiz-opt" data-k="0">Inhibits HMG-CoA reductase → LDL-cholesterol falls</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. Which ATC class does Aspirin belong to?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">A10BA02</button><button type="button" class="quiz-opt" data-k="0">A02BC01</button><button type="button" class="quiz-opt" data-k="2">M01AB05, M01AB15, S01BC03, D11AX18</button><button type="button" class="quiz-opt" data-k="1">B01AC06, N02BA01, N02BA51, A01AD05, N02BA71</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
