@@ -64,6 +64,14 @@ window.MOLECULAR = (function () {
           ${(card.pgx || []).filter(v => v.gene === g.symbol).map(v =>
             `<div class="mol-pgx-variant" title="${esc(v.effect)}"><b>${esc(v.variant)}</b> — ${esc(v.effect)}
                <span class="pgx-lvl pgx-${esc(v.level)}">${esc(v.level)}</span></div>`).join("")}
+          ${(() => {
+            const cands = card.pdb ? [card.pdb.related, card.pdb] : [];
+            const rp = cands.find(x => x && x.id && x.id !== g.img_pdb && window.PROTEIN_ART && window.PROTEIN_ART[x.id]);
+            return rp ? `<figure class="mol-rel-fig">
+              <img src="${window.PROTEIN_ART[rp.id]}" alt="Related structure ${esc(rp.id)}"/>
+              <figcaption>PDB <a href="${esc(rp.url)}" target="_blank" rel="noopener">${esc(rp.id)}</a>${rp.organism ? " · " + esc(rp.organism) : ""}</figcaption>
+            </figure>` : "";
+          })()}
         </div>`;
       }).join("");
 

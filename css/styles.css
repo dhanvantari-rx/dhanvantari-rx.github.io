@@ -2651,3 +2651,18 @@ body::after {
 /* ============ v61 · network sources: clear tool-name links (name + descriptor) ============ */
 .src-link-grid a b { margin-right: 8px; }
 .src-link-grid a span { opacity: .85; }
+
+/* ============ v62 · targets: even columns + related-structure strip fills card tail ============ */
+.mol-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.mol-target-card { display: flex; flex-direction: column; }
+.mol-rel-fig {
+  margin: 14px 0 0; padding: 10px 12px; margin-top: auto;
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 12px;
+}
+.mol-rel-fig img {
+  width: 62px; height: 62px; object-fit: contain;
+  background: #f4f7fb; border-radius: 8px; flex: 0 0 auto;
+}
+.mol-rel-fig figcaption { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.mol-rel-fig figcaption a { color: var(--accent); font-weight: 700; }
