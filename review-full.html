@@ -2509,6 +2509,19 @@ body::after {
   .sec-nav-search { flex: 1 1 100%; margin-bottom: 6px; }
   .sec-nav-link { padding: 7px 10px; font-size: 11.5px; }
 }
+
+/* ============ v49 · airtight sidebar/content columns — no overlap, ever ============ */
+.report-grid {
+  grid-template-columns: minmax(0, 236px) minmax(0, 1fr);
+  gap: 20px;
+}
+.sec-nav {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+  overflow-x: hidden;
+}
+.report-main {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+}
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -3190,7 +3203,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 224.5112978929998)">
+    <g id="admeParticle" opacity="1" transform="translate(170 220.99048878800005)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3805,8 +3818,8 @@ the ADME movie run in the <b>live preview panel</b>.</div>
         <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
         <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. What is a prodrug?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="2">A drug given before surgery</button><button type="button" class="quiz-opt" data-k="1">A drug with a longer shelf life</button><button type="button" class="quiz-opt" data-k="3">A drug that never enters the blood</button><button type="button" class="quiz-opt" data-k="0">A drug the body converts into its active form</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. What is Aspirin's elimination half-life?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">≈ 7–10 h (adults)</button><button type="button" class="quiz-opt" data-k="1">20–60 h (S 18–35 h · R 20–70 h)</button><button type="button" class="quiz-opt" data-k="2">30–50 h</button><button type="button" class="quiz-opt" data-k="0">15–20 min (aspirin) · salicylate 2–3 h, up to 15–30 h at high doses</button></div>
           <div class="quiz-why"></div></div>
           <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
