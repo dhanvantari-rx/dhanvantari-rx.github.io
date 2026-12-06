@@ -341,7 +341,7 @@ const assert = (cond, label) => {
 
   // ---- DrugBank-style structure: nav rail, glance strip, canonical fields ----
   assert(window.document.querySelector(".sec-nav") !== null, "DrugBank-style section nav rail renders");
-  assert(window.document.querySelectorAll(".sec-nav-link").length === 14, "nav rail covers all 14 sections");
+  assert(window.document.querySelectorAll(".sec-nav-link").length === 15, "nav rail covers all 15 sections");
   assert(window.document.querySelectorAll(".glance-chip").length >= 3, "at-a-glance summary chips render");
   assert(/Humans and other mammals/.test(html), "affected organisms field shown (DrugBank row)");
   assert(/Route of elimination/i.test(html), "DrugBank-style route-of-elimination chip");
