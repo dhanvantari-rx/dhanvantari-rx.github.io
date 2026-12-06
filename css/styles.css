@@ -2547,3 +2547,20 @@ body::after {
 @media (max-width: 920px) {
   .db-overview { grid-template-columns: 1fr; }
 }
+
+/* ============ v52 · sidebar fits ALL 17 entries + visible scrollbar ============ */
+.sec-nav {
+  gap: 1px; padding: 10px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 212, 191, .5) transparent;
+}
+.sec-nav::-webkit-scrollbar { width: 6px; }
+.sec-nav::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, .45); border-radius: 999px; }
+.sec-nav::-webkit-scrollbar-track { background: rgba(255, 255, 255, .05); border-radius: 999px; }
+.sec-nav-link {
+  padding: 6px 10px; font-size: 12.5px;
+}
+.sec-nav-link b {
+  width: 18px; height: 18px; font-size: 9.5px;
+}
+.sec-nav-search { margin: 2px 2px 8px; padding: 8px 12px; }
