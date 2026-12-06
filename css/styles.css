@@ -2417,3 +2417,8 @@ body::after {
 .paper-card span { color: #b9c7dc; }
 .paper-note { color: #c3d2e4; border-color: rgba(255, 255, 255, .25); }
 #sec-quiz .muted { color: #c3d2e4; }
+.res-label {
+  cursor: default; text-transform: uppercase; letter-spacing: .8px; font-size: 10px;
+  background: transparent; border-style: dashed; color: var(--teal); font-weight: 700;
+}
+.res-label:hover { transform: none; color: var(--teal); }
