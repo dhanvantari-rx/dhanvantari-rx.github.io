@@ -576,6 +576,7 @@
            ["sec-sources", "14", "Sources"], ["sec-papers", "15", "Papers"], ["sec-quiz", "16", "Self-test"]].map(([id, n, label], i) =>
           `<a class="sec-nav-link${i === 0 ? " active" : ""}" href="#${id}" data-sec="${id}"><b>${n}</b>${label}</a>`).join("")}
       </nav>
+      <div class="report-main">
       <div class="report-tools"><span class="read-chip" id="readChip"></span><button type="button" class="btn btn-ghost print-btn">⎙ Print / save as PDF</button></div>
 
       <!-- ============ 1. IDENTITY ============ -->
@@ -803,7 +804,7 @@
         ⚕ <strong>Educational &amp; research reference only — not medical advice.</strong>
         Data is aggregated live from public sources (PubChem, OpenFDA, ChEMBL). Always verify against
         official prescribing information before clinical use.
-      </p>`;
+      </p></div></div>`;
 
     // mount the animated visuals
     VISUALS.renderAdme($("#admeMount"), d);
