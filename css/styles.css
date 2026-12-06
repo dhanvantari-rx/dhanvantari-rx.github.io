@@ -2455,3 +2455,12 @@ body::after {
   color: #7defe2; font-size: 9.5px; text-transform: uppercase; letter-spacing: .6px;
   font-style: normal;
 }
+
+/* ============ v47 · section nav contained in the report card (DrugBank model) ============ */
+.sec-nav {
+  background: linear-gradient(180deg, rgba(19, 28, 49, .93), rgba(15, 23, 42, .95));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px 12px;
+}
