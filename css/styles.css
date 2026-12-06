@@ -2642,3 +2642,8 @@ body::after {
 #sec-identity .id-grid { margin: 16px 0 0; }
 #sec-identity .class-panel { margin-top: 16px; }
 #sec-identity .db-overview { margin-bottom: 4px; }
+
+/* ============ v60 · Drug Identity clean full-width flow (side column removed) ============ */
+#sec-identity .db-overview, #sec-identity .db-ov-main, #sec-identity .db-ov-side { display: block; }
+#sec-identity .glance { margin: 2px 0 18px; }
+#sec-identity .db-drug-title { margin-bottom: 10px; }
