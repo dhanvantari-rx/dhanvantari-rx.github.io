@@ -2637,3 +2637,8 @@ body::after {
   flex-direction: row; justify-content: flex-start; align-items: center;
 }
 .sec-nav-link { flex: 0 0 auto; }
+
+/* ============ v57 · identity fit: full-width rows & classification below overview ============ */
+#sec-identity .id-grid { margin: 16px 0 0; }
+#sec-identity .class-panel { margin-top: 16px; }
+#sec-identity .db-overview { margin-bottom: 4px; }
