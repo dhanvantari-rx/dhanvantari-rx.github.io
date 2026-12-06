@@ -2405,6 +2405,21 @@ body::after {
 .paper-card em { display: block; margin-top: 6px; font-size: 10.5px; color: var(--teal); font-style: normal; letter-spacing: .3px; }
 .paper-note { font-size: 12px; color: var(--muted); padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; }
 .paper-note a { color: var(--teal); }
+
+/* ============ v43 · readability: solid report cards + visible fonts ============ */
+#results .card {
+  background: linear-gradient(180deg, rgba(19, 28, 49, .93), rgba(15, 23, 42, .95));
+}
+.res-intro { color: #cfdcec; }
+.res-chip {
+  background: rgba(255, 255, 255, .10); color: #d3e2f0;
+  border-color: rgba(255, 255, 255, .22);
+}
+.res-chip:hover { background: rgba(45, 212, 191, .16); border-color: var(--teal); color: #9ff0e4; }
+.paper-card b { color: var(--text); }
+.paper-card span { color: #b9c7dc; }
+.paper-note { color: #c3d2e4; border-color: rgba(255, 255, 255, .25); }
+#sec-quiz .muted { color: #c3d2e4; }
 /* ============================================================
    DHANVANTARI — movie.css
    🎬 Cinematic ADME Journey Player styles
@@ -3083,7 +3098,7 @@ the ADME movie run in the <b>live preview panel</b>.</div>
     </g>
 
     <!-- moving particle (comet) -->
-    <g id="admeParticle" opacity="1" transform="translate(170 211.49127570199985)">
+    <g id="admeParticle" opacity="1" transform="translate(170 210.50999186000004)">
       <circle r="30" fill="url(#glow)"></circle>
       <circle r="12" fill="none" stroke="#7ef7c4" stroke-opacity=".5" stroke-width="1.5" class="particle-ring"></circle>
       <circle r="7.5" fill="#7ef7c4" stroke="#ecfeff" stroke-width="1.6"></circle>
@@ -3659,20 +3674,20 @@ the ADME movie run in the <b>live preview panel</b>.</div>
       <section class="card report-section wide" id="sec-papers">
         <div class="sec-head"><span class="sec-num">15</span><h2>Research &amp; Literature</h2>
           <span class="sec-tag">real papers · read at the source</span></div>
-        <div class="research-box" data-drug="undefined">
-          <p class="res-intro">Search real research papers about <b>undefined</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
+        <div class="research-box" data-drug="Aspirin">
+          <p class="res-intro">Search real research papers about <b>Aspirin</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
           <div class="res-row">
-            <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. undefined mechanism" aria-label="Search research papers">
+            <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. Aspirin mechanism" aria-label="Search research papers">
             <button type="button" class="btn btn-primary res-go">Find papers</button>
           </div>
           <div class="res-chips">
-            <button type="button" class="res-chip" data-q="undefined mechanism of action">Mechanism</button>
-            <button type="button" class="res-chip" data-q="undefined pharmacokinetics">Pharmacokinetics</button>
-            <button type="button" class="res-chip" data-q="undefined clinical trial">Clinical evidence</button>
-            <button type="button" class="res-chip" data-q="undefined adverse effects">Safety</button>
-            <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=undefined" target="_blank" rel="noopener">PubMed</a>
-            <a class="res-chip res-out" href="https://europepmc.org/search?query=undefined" target="_blank" rel="noopener">Europe PMC</a>
-            <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=undefined" target="_blank" rel="noopener">Google Scholar</a>
+            <button type="button" class="res-chip" data-q="Aspirin mechanism of action">Mechanism</button>
+            <button type="button" class="res-chip" data-q="Aspirin pharmacokinetics">Pharmacokinetics</button>
+            <button type="button" class="res-chip" data-q="Aspirin clinical trial">Clinical evidence</button>
+            <button type="button" class="res-chip" data-q="Aspirin adverse effects">Safety</button>
+            <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=Aspirin" target="_blank" rel="noopener">PubMed</a>
+            <a class="res-chip res-out" href="https://europepmc.org/search?query=Aspirin" target="_blank" rel="noopener">Europe PMC</a>
+            <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=Aspirin" target="_blank" rel="noopener">Google Scholar</a>
           </div>
           <div class="paper-results"></div>
         </div>
@@ -3682,13 +3697,13 @@ the ADME movie run in the <b>live preview panel</b>.</div>
       <section class="card report-section wide" id="sec-quiz">
         <div class="sec-head"><span class="sec-num">16</span><h2>Test Yourself</h2>
           <span class="sec-tag">questions generated from this report's own data</span></div>
-        <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>undefined</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
-        <div class="selfquiz-box" id="selfQuiz" data-drug="undefined">
+        <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>Aspirin</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
+        <div class="selfquiz-box" id="selfQuiz" data-drug="Aspirin">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
-          <div class="quiz-body"><div class="quiz-q">1. What does “bioavailability” mean?</div>
-          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="2">How long a tablet takes to dissolve</button><button type="button" class="quiz-opt" data-k="1">The speed of kidney filtration</button><button type="button" class="quiz-opt" data-k="0">The fraction of a dose that reaches systemic circulation unchanged</button><button type="button" class="quiz-opt" data-k="3">The fraction of drug stored in the liver</button></div>
+          <div class="quiz-body"><div class="quiz-q">1. Which drug class does Aspirin belong to?</div>
+          <div class="quiz-opts"><button type="button" class="quiz-opt" data-k="3">Piperazine antihistamines</button><button type="button" class="quiz-opt" data-k="1">Proton-pump inhibitors</button><button type="button" class="quiz-opt" data-k="2">Biguanides</button><button type="button" class="quiz-opt" data-k="0">Salicylates</button></div>
           <div class="quiz-why"></div></div>
-          <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
+          <div class="quiz-foot"><span class="quiz-pips"><i class="quiz-pip now"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i><i class="quiz-pip"></i></span><button type="button" class="btn btn-primary quiz-next">Next question →</button>
           <span class="quiz-progress">score 0</span></div>
         </div>
       </section>
@@ -9448,20 +9463,20 @@ window.MOLECULAR = (function () {
       <section class="card report-section wide" id="sec-papers">
         <div class="sec-head"><span class="sec-num">15</span><h2>Research &amp; Literature</h2>
           <span class="sec-tag">real papers · read at the source</span></div>
-        <div class="research-box" data-drug="${d.name}">
-          <p class="res-intro">Search real research papers about <b>${d.name}</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
+        <div class="research-box" data-drug="${d.displayName || d.name}">
+          <p class="res-intro">Search real research papers about <b>${d.displayName || d.name}</b> — titles and authors appear here; every result <b>links to the original paper on PubMed</b> (original website). Type a doubt or keyword and jump straight to the literature.</p>
           <div class="res-row">
-            <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. ${d.name} mechanism" aria-label="Search research papers">
+            <input class="res-input" type="text" placeholder="Type a doubt or keyword — e.g. ${d.displayName || d.name} mechanism" aria-label="Search research papers">
             <button type="button" class="btn btn-primary res-go">Find papers</button>
           </div>
           <div class="res-chips">
-            <button type="button" class="res-chip" data-q="${d.name} mechanism of action">Mechanism</button>
-            <button type="button" class="res-chip" data-q="${d.name} pharmacokinetics">Pharmacokinetics</button>
-            <button type="button" class="res-chip" data-q="${d.name} clinical trial">Clinical evidence</button>
-            <button type="button" class="res-chip" data-q="${d.name} adverse effects">Safety</button>
-            <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">PubMed</a>
-            <a class="res-chip res-out" href="https://europepmc.org/search?query=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">Europe PMC</a>
-            <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">Google Scholar</a>
+            <button type="button" class="res-chip" data-q="${d.displayName || d.name} mechanism of action">Mechanism</button>
+            <button type="button" class="res-chip" data-q="${d.displayName || d.name} pharmacokinetics">Pharmacokinetics</button>
+            <button type="button" class="res-chip" data-q="${d.displayName || d.name} clinical trial">Clinical evidence</button>
+            <button type="button" class="res-chip" data-q="${d.displayName || d.name} adverse effects">Safety</button>
+            <a class="res-chip res-out" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">PubMed</a>
+            <a class="res-chip res-out" href="https://europepmc.org/search?query=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Europe PMC</a>
+            <a class="res-chip res-out" href="https://scholar.google.com/scholar?q=${encodeURIComponent(d.displayName || d.name || "")}" target="_blank" rel="noopener">Google Scholar</a>
           </div>
           <div class="paper-results"></div>
         </div>
@@ -9471,8 +9486,8 @@ window.MOLECULAR = (function () {
       <section class="card report-section wide" id="sec-quiz">
         <div class="sec-head"><span class="sec-num">16</span><h2>Test Yourself</h2>
           <span class="sec-tag">questions generated from this report's own data</span></div>
-        <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>${d.name}</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
-        <div class="selfquiz-box" id="selfQuiz" data-drug="${d.name}">
+        <p class="muted" style="margin:0 0 10px;font-size:12.5px">You just read the science — now test yourself on <b>${d.displayName || d.name}</b>. Questions are built from this report's real values and <b>never repeat</b>: every visit shows a different set.</p>
+        <div class="selfquiz-box" id="selfQuiz" data-drug="${d.displayName || d.name}">
           <div class="quiz-progress"><span class="quiz-pips"></span><span class="quiz-streak"></span></div>
           <div class="quiz-body"></div>
           <div class="quiz-foot"></div>

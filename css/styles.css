@@ -2402,3 +2402,18 @@ body::after {
 .paper-card em { display: block; margin-top: 6px; font-size: 10.5px; color: var(--teal); font-style: normal; letter-spacing: .3px; }
 .paper-note { font-size: 12px; color: var(--muted); padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; }
 .paper-note a { color: var(--teal); }
+
+/* ============ v43 · readability: solid report cards + visible fonts ============ */
+#results .card {
+  background: linear-gradient(180deg, rgba(19, 28, 49, .93), rgba(15, 23, 42, .95));
+}
+.res-intro { color: #cfdcec; }
+.res-chip {
+  background: rgba(255, 255, 255, .10); color: #d3e2f0;
+  border-color: rgba(255, 255, 255, .22);
+}
+.res-chip:hover { background: rgba(45, 212, 191, .16); border-color: var(--teal); color: #9ff0e4; }
+.paper-card b { color: var(--text); }
+.paper-card span { color: #b9c7dc; }
+.paper-note { color: #c3d2e4; border-color: rgba(255, 255, 255, .25); }
+#sec-quiz .muted { color: #c3d2e4; }
