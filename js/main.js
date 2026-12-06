@@ -582,9 +582,30 @@
       <!-- ============ 1. IDENTITY ============ -->
       <section class="card report-section" id="sec-identity">
         <div class="sec-head"><span class="sec-num">1</span><h2>Drug Identity</h2></div>
-        ${glanceStrip(d)}
-        ${identityGrid(d)}
-        ${classPanel(d)}
+        <div class="db-title-row">
+          <h1 class="db-drug-title">${esc(d.displayName)}</h1>
+        </div>
+        <div class="db-overview">
+          <div class="db-ov-main">
+            ${glanceStrip(d)}
+            ${identityGrid(d)}
+            ${classPanel(d)}
+          </div>
+          <aside class="db-ov-side">
+            <figure class="db-struct">
+              <img src="${esc(structImg(d))}" alt="2D structure of ${esc(d.displayName)}"
+                   onerror="this.onerror=null;this.src=(window.STRUCTURE_PLACEHOLDER||'');">
+              <figcaption>2D structure · PubChem</figcaption>
+            </figure>
+            <div class="db-resolves">
+              <span class="db-res-label">Resolves to</span>
+              ${p.cid ? `<a class="src-chip" href="${esc(p.pageUrl)}" target="_blank" rel="noopener">PubChem CID ${p.cid}</a>` : ""}
+              ${d.chembl && d.chembl.id ? `<a class="src-chip" href="https://www.ebi.ac.uk/chembl/explore/compound/${esc(d.chembl.id)}" target="_blank" rel="noopener">ChEMBL ${esc(d.chembl.id)}</a>` : ""}
+              ${findCas(p.synonyms) ? `<a class="src-chip" href="https://commonchemistry.cas.org/detail?cas_rn=${esc(findCas(p.synonyms))}" target="_blank" rel="noopener">CAS ${esc(findCas(p.synonyms))}</a>` : ""}
+              ${c && c.unii && c.unii[0] ? `<a class="src-chip" href="https://drugs.ncats.io/drug/${esc(c.unii[0])}" target="_blank" rel="noopener">UNII ${esc(c.unii[0])}</a>` : ""}
+            </div>
+          </aside>
+        </div>
       </section>
 
       <!-- ============ MEMORY LAB (recall-first study layer) ============ -->
