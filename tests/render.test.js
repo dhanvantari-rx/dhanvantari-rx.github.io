@@ -429,6 +429,12 @@ const assert = (cond, label) => {
     assert(opts.length === 4, "quiz presents 4 real-answer options");
     assert((window._quizDraw || []).length === 6,
       "quiz draws 6 fresh randomized questions every visit (bank + data factory)");
+    {
+      const src = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
+      assert(src.indexOf('id="sec-papers"') > -1 && src.indexOf("wireResearch") > -1 &&
+        src.indexOf("eutils.ncbi.nlm.nih.gov") > -1,
+        "Research & Literature section (sec-papers) + live PubMed search wired in main.js");
+    }
     assert((window._quizBank || []).length >= 30 && (window._quizDraw || []).length === 6,
       "quiz bank holds 30 questions and consecutive visits never repeat them");
     if (opts.length === 4) {
