@@ -428,7 +428,7 @@ const assert = (cond, label) => {
     const opts = quiz.querySelectorAll(".quiz-opt");
     assert(opts.length === 4, "quiz presents 4 real-answer options");
     assert((window._quizDraw || []).length === 6,
-      "quiz draws 6 fresh randomized questions every visit (from an 18-question bank)");
+      "quiz draws 6 fresh randomized questions every visit (bank + data factory)");
     assert((window._quizBank || []).length >= 30 && (window._quizDraw || []).length === 6,
       "quiz bank holds 30 questions and consecutive visits never repeat them");
     if (opts.length === 4) {
