@@ -248,9 +248,10 @@ window.MOLECULAR = (function () {
       ${paths.length ? `<div class="net-path-list"><div class="res-chip-h">Reactome pathways containing the targets:</div>
         ${paths.map(p => `<a class="net-path" href="https://reactome.org/content/detail/${esc(p.id)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a>`).join("")}</div>` : ""}
       <div class="src-link-grid">
-        <a href="https://string-db.org/network/${encodeURIComponent(tNodes[0] || drug)}" target="_blank" rel="noopener"><b>STRING</b><span>protein interaction network ↗</span></a>
+        <a href="https://string-db.org/network/${encodeURIComponent(tNodes[0] || drug)}" target="_blank" rel="noopener"><b>STRING</b><span>protein–protein interactions ↗</span></a>
         <a href="https://reactome.org/ContentService/search/query?query=${encodeURIComponent(tNodes[0] || drug)}" target="_blank" rel="noopener"><b>Reactome</b><span>pathway database ↗</span></a>
-        <a href="${q(drug, "network pharmacology")}" target="_blank" rel="noopener"><b>Network studies</b><span>published analyses of ${esc(drug)} ↗</span></a>
+        <a href="https://www.ebi.ac.uk/chembl" target="_blank" rel="noopener"><b>ChEMBL</b><span>drug–target data ↗</span></a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent((drug || "") + " network pharmacology")}" target="_blank" rel="noopener"><b>PubMed</b><span>network studies of ${esc(drug)} ↗</span></a>
       </div>
       <div class="cls-src">Network data: <a href="https://string-db.org" target="_blank" rel="noopener">STRING</a> (protein–protein
         interactions) · <a href="https://reactome.org" target="_blank" rel="noopener">Reactome</a> (pathways) ·
