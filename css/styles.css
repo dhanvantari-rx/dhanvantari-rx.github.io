@@ -2447,3 +2447,11 @@ body::after {
 #results .book-title { color: var(--text); }
 #results .book-author { color: #c2d0e2; }
 .try-row, .try-label { color: #cdd9ea; }
+.paper-lnk { color: #7defe2; text-decoration: none; font-style: normal; }
+.paper-lnk:hover { text-decoration: underline; }
+.paper-src {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; margin-right: 5px;
+  background: rgba(45, 212, 191, .13); border: 1px solid rgba(45, 212, 191, .35);
+  color: #7defe2; font-size: 9.5px; text-transform: uppercase; letter-spacing: .6px;
+  font-style: normal;
+}

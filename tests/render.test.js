@@ -433,6 +433,8 @@ const assert = (cond, label) => {
     ["ScienceDirect", "Scopus", "Elsevier", "Springer", "Web of Science", "Nature", "Wiley", "Semantic Scholar"].forEach(j => {
       assert(src.indexOf(j) > -1, "journal deep-link present: " + j);
     });
+    assert(src.indexOf("api.crossref.org") > -1 && src.indexOf("doi.org") > -1,
+      "paper search aggregates CrossRef (all journals) and links DOI originals");
     assert(fs.readFileSync(path.join(ROOT, "index.html"), "utf8").indexOf('id="homeQuiz"') === -1,
       "hero quiz removed from the search area — quiz lives in the drug report now");
   }
