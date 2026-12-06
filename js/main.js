@@ -589,11 +589,6 @@
             ${glanceStrip(d)}
           </div>
           <aside class="db-ov-side">
-            <figure class="db-struct">
-              <img src="${esc(structImg(d))}" alt="2D structure of ${esc(d.displayName)}"
-                   onerror="this.onerror=null;this.src=(window.STRUCTURE_PLACEHOLDER||'');">
-              <figcaption>2D structure · PubChem</figcaption>
-            </figure>
             <div class="db-resolves">
               <span class="db-res-label">Resolves to</span>
               ${p.cid ? `<a class="src-chip" href="${esc(p.pageUrl)}" target="_blank" rel="noopener">PubChem CID ${p.cid}</a>` : ""}
