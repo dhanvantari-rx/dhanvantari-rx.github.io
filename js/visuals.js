@@ -92,7 +92,7 @@ const VISUALS = (() => {
   // Textbook ADMET values for common drugs — used ONLY when the FDA label
   // doesn't carry the number. Standard pharmacology reference values.
   const CURATED = {
-    aspirin:      { bioavailability: "≈ 40–70% (intact ASA; salicylate 80–100%)", halfLife: "15–20 min (aspirin) · salicylate 2–3 h", proteinBinding: "≈ 80–90% (salicylate → albumin)", vd: "≈ 0.1–0.2 L/kg (salicylate)", clearance: "≈ 39 L/h (aspirin)" },
+    aspirin:      { bioavailability: "≈ 68% (aspirin) · 80–100% (salicylate)", halfLife: "15–20 min (aspirin) · salicylate 2–3 h", proteinBinding: "≈ 80–90% (salicylate → albumin)", vd: "≈ 0.1–0.2 L/kg (salicylate)", clearance: "≈ 39 L/h (aspirin)" },
     paracetamol:  { bioavailability: "≈ 63–89% oral", halfLife: "1.5–3 h", proteinBinding: "10–25%" },
     acetaminophen:{ bioavailability: "≈ 63–89% oral", halfLife: "1.5–3 h", proteinBinding: "10–25%" },
     ibuprofen:    { bioavailability: "≈ 80% oral", halfLife: "≈ 2 h", proteinBinding: "≈ 99%" },
