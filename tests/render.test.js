@@ -19,7 +19,7 @@ const dom = new JSDOM(`<!DOCTYPE html><html><body>
   <main id="results"></main>
   <span id="year"></span>
   <div class="ticker-row" id="tickerRow"><button class="ticker-chip explore-chip" data-drug="aspirin">Aspirin</button><button class="ticker-chip explore-chip" data-drug="ibuprofen">Ibuprofen</button></div>
-  <div class="quiz-card" id="homeQuiz"><div class="quiz-body" id="quizBody"></div><div class="quiz-foot" id="quizFoot"></div></div>
+  <div class="selfquiz-box" id="selfQuiz"><div class="quiz-progress"></div><div class="quiz-body"></div><div class="quiz-foot"></div></div>
   <button class="to-top" id="toTop"><span id="toTopPct"></span></button>
 </body></html>`, { pretendToBeVisual: true, url: "http://localhost/" });
 
@@ -341,7 +341,7 @@ const assert = (cond, label) => {
 
   // ---- DrugBank-style structure: nav rail, glance strip, canonical fields ----
   assert(window.document.querySelector(".sec-nav") !== null, "DrugBank-style section nav rail renders");
-  assert(window.document.querySelectorAll(".sec-nav-link").length === 15, "nav rail covers all 15 sections");
+  assert(window.document.querySelectorAll(".sec-nav-link").length === 16, "nav rail covers all 16 sections");
   assert(window.document.querySelectorAll(".glance-chip").length >= 3, "at-a-glance summary chips render");
   assert(/Humans and other mammals/.test(html), "affected organisms field shown (DrugBank row)");
   assert(/Route of elimination/i.test(html), "DrugBank-style route-of-elimination chip");
@@ -422,21 +422,26 @@ const assert = (cond, label) => {
     assert(false, "compare tool present");
   }
 
-  // engagement: quiz + ticker must work and pull visitors deeper
-  const quiz = window.document.getElementById("homeQuiz");
-  if (quiz) {
+  // engagement: self-test quiz (end of drug report) + ticker must work and pull visitors deeper
+  {
+    const src = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
+    assert(src.indexOf('id="sec-papers"') > -1 && src.indexOf("wireResearch") > -1 &&
+      src.indexOf("eutils.ncbi.nlm.nih.gov") > -1,
+      "Research & Literature section (sec-papers) + live PubMed search wired in main.js");
+    assert(src.indexOf('id="sec-quiz"') > -1 && src.indexOf("mountSelfQuiz") > -1 && src.indexOf("QUIZSELF") > -1,
+      "Self-test quiz section (sec-quiz) + drug-data quiz engine wired in main.js");
+    assert(fs.readFileSync(path.join(ROOT, "index.html"), "utf8").indexOf('id="homeQuiz"') === -1,
+      "hero quiz removed from the search area — quiz lives in the drug report now");
+  }
+  const quiz = window.document.getElementById("selfQuiz");
+  if (quiz && window.QUIZSELF) {
+    window.QUIZSELF.mount(quiz, "Aspirin");
     const opts = quiz.querySelectorAll(".quiz-opt");
-    assert(opts.length === 4, "quiz presents 4 real-answer options");
+    assert(opts.length === 4, "self-test quiz presents 4 real-answer options");
     assert((window._quizDraw || []).length === 6,
-      "quiz draws 6 fresh randomized questions every visit (bank + data factory)");
-    {
-      const src = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
-      assert(src.indexOf('id="sec-papers"') > -1 && src.indexOf("wireResearch") > -1 &&
-        src.indexOf("eutils.ncbi.nlm.nih.gov") > -1,
-        "Research & Literature section (sec-papers) + live PubMed search wired in main.js");
-    }
-    assert((window._quizBank || []).length >= 30 && (window._quizDraw || []).length === 6,
-      "quiz bank holds 30 questions and consecutive visits never repeat them");
+      "self-test draws 6 questions built from the drug's own report data");
+    assert((window.QUIZSELF.pool("aspirin") || []).length >= 8,
+      "drug-data question pool offers 8+ combinations (infinite variety)");
     if (opts.length === 4) {
       opts[0].click();
       assert(quiz.querySelector(".quiz-right") && (quiz.querySelector(".quiz-why").innerHTML || "").length > 3,
@@ -447,7 +452,7 @@ const assert = (cond, label) => {
         "quiz advances only on user click");
     }
   } else {
-    assert(false, "hero quiz present");
+    assert(false, "self-test quiz mounts in the drug report");
   }
   assert(window.document.querySelectorAll("#tickerRow .ticker-chip").length >= 4,
     "discovery ticker loops its medicines for a seamless marquee");
