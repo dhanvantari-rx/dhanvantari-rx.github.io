@@ -573,7 +573,7 @@
            ["sec-pd", "4", "PD"], ["sec-uses", "5", "Uses"], ["sec-dose", "6", "Dosage"],
            ["sec-safety", "7", "Safety"], ["sec-inter", "8", "Interactions"], ["sec-pop", "9", "Special"], ["sec-pgx", "10", "Genes"],
            ["sec-targets", "11", "Targets"], ["sec-docking", "12", "Binding"], ["sec-network", "13", "Network"],
-           ["sec-sources", "14", "Sources"], ["sec-papers", "15", "Papers"], ["sec-quiz", "16", "Self-test"]].map(([id, n, label], i) =>
+           ["sec-sources", "14", "Sources"], ["sec-papers", "15", "Papers"], ["sec-quiz", "16", "Test Yourself"], ["sec-shelf", "17", "Study Shelf"]].map(([id, n, label], i) =>
           `<a class="sec-nav-link${i === 0 ? " active" : ""}" href="#${id}" data-sec="${id}"><b>${n}</b>${label}</a>`).join("")}
       </nav>
       <div class="report-main">
@@ -817,7 +817,7 @@
         </div>
       </section>
 
-      ${studyShelf()}
+      <div id="sec-shelf">${studyShelf()}</div>
 
       ${exploreChips(d)}
 
