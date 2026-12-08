@@ -2666,3 +2666,14 @@ body::after {
 }
 .mol-rel-fig figcaption { font-size: 11px; color: var(--muted); line-height: 1.5; }
 .mol-rel-fig figcaption a { color: var(--accent); font-weight: 700; }
+
+/* ============ v64 · load badge retires fast (never hangs 1-2 min) ============ */
+.load-badge.load-done {
+  border-color: rgba(45, 212, 191, .45);
+  color: var(--hi);
+}
+.load-badge.load-vanish {
+  opacity: 0; height: 0; min-height: 0; margin: 0; padding: 0; border-width: 0;
+  overflow: hidden; pointer-events: none;
+  transition: opacity .6s ease, height .6s ease, margin .6s ease, padding .6s ease;
+}

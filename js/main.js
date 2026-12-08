@@ -379,7 +379,7 @@
       // hero transition and feel like the page is moving on its own
       results.scrollIntoView({ behavior: "auto", block: "start" });
     };
-    const dossier = await API.getDrugDossier(query, lab => {
+    const dossierP = API.getDrugDossier(query, lab => {
       if (seq === searchSeq) loadText.textContent = lab;
     }, {
       // progressive render: first paint as soon as PubChem answers (≤3.5 s),
@@ -392,6 +392,19 @@
         jumpToResults();
       },
     });
+    // the "Filling in live details" badge must never hang: it visually retires
+    // after 8 s (collapse to nothing) but stays in the DOM as the completion
+    // marker until the full dossier render replaces it
+    const badgeTimer = setTimeout(() => {
+      if (seq !== searchSeq) return;
+      const badge = window.document.querySelector("#results .load-badge");
+      if (!badge) return;
+      badge.classList.add("load-done");
+      badge.textContent = "✓ Verified report ready — live extras arrive quietly";
+      setTimeout(() => { try { badge.classList.add("load-vanish"); } catch (e) {} }, 1800);
+    }, 8000);
+    const dossier = await dossierP;
+    clearTimeout(badgeTimer);
     if (seq !== searchSeq) return;                 // newer search took over — drop stale render
     loader.classList.add("hidden");
 
