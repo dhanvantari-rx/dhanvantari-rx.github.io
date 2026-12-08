@@ -811,7 +811,7 @@
         </div>
       </section>
 
-      <div id="sec-shelf">${studyShelf()}</div>
+      ${studyShelf()}
 
       ${exploreChips(d)}
 

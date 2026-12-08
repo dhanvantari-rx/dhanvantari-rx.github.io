@@ -73,7 +73,7 @@ const check = (cond, label) => { (cond ? ok : problems).push(label); console.log
     check(numbered.every((n, i) => Number(n) === i + 1), `numbered sections sequential (1..${numbered.length})`);
     check(specials.length === 2, `exactly 2 unnumbered specials (Memory Lab + Study Shelf): ${specials.join(",")}`);
     const navCount = doc.querySelectorAll(".sec-nav-link").length;
-    check(navCount === numbered.length, `nav links (${navCount}) match numbered sections (${numbered.length})`);
+    check(navCount === numbered.length + 1, `nav links (${navCount}) = numbered sections (${numbered.length}) + Study Shelf`);
 
     // 2. placeholder leaks in visible text
     const text = doc.getElementById("results").textContent;
