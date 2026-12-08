@@ -2,3 +2,17 @@
 Unselected files/
 node_modules/
 __pycache__/
+.npm/
+tools/
+video/
+audio/
+uploads/
+*.log
+*.wav
+*.mp3
+*.mp4
+*.srt
+*.pdf
+review-*.html
+moa-preview.html
+redirect-stub.html
